@@ -6,6 +6,13 @@
 
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
+![Android](https://img.shields.io/badge/Android-1.0.0-3579b5)
+![Adapter](https://img.shields.io/badge/Adapter-1.0.1-3579b5)
+![APK-Downloads](https://img.shields.io/github/downloads/peoples0815/ioDaho/total?label=APK-Downloads&color=4c9d35)
+![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)
+
+Entwickler: peoples0815
+
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
