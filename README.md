@@ -1,5 +1,5 @@
 <h1>
-  <img src="./iodaho-logo.png" width="80" height="80" alt="ioDaho-Logo" align="left" />
+  <img src="./admin/iodaho.svg" width="80" height="80" alt="ioDaho-Logo" align="left" />
   ioDaho<br>
   <sub>IoB - Adapter</sub>
 </h1>
