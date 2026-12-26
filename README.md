@@ -1,4 +1,8 @@
-# <img src="admin/iodaho.svg" width="44" height="44" align="middle" alt="ioDaho-Logo"> ioDaho
+<h1>
+  <img src="./iodaho-logo.png" width="80" height="80" alt="ioDaho-Logo" align="left" />
+  ioDaho<br>
+  <sub>IoB - Adapter</sub>
+</h1>
 
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
