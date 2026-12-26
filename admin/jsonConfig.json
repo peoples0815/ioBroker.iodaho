@@ -1,0 +1,236 @@
+{
+  "type": "tabs",
+  "items": {
+    "settings": {
+      "type": "panel",
+      "label": "Einstellungen",
+      "items": {
+        "_telegram": {
+          "type": "header",
+          "text": "Telegram",
+          "size": 3,
+          "sm": 12
+        },
+        "_alive": {
+          "type": "alive",
+          "sm": 12
+        },
+        "token": {
+          "type": "password",
+          "label": "Empfangsbot-Token (nur ioBroker)",
+          "xs": 12,
+          "sm": 12
+        },
+        "ownerId": {
+          "type": "text",
+          "label": "Telegram-ID des Administrators (für direkte Erstellungsanfragen; optional für QR)",
+          "sm": 12
+        },
+        "_botHelp": {
+          "type": "staticText",
+          "text": "Empfangsbot in deiner Telegram-App öffnen und einmal Start drücken. Sende /id an den Empfangsbot, um deine eigene numerische Telegram-ID zu erfahren. ID hier eintragen. Einstellungen speichern und testen. Neue Sendebots werden direkt im privaten Telegram-Chat angefragt; ohne ID bleibt die QR-Alternative.",
+          "sm": 12
+        },
+        "_connection": {
+          "type": "state",
+          "oid": "info.connection",
+          "label": "Telegram-Empfang",
+          "control": "text",
+          "trueText": "Verbunden",
+          "falseText": "Nicht verbunden",
+          "xs": 12,
+          "sm": 6
+        },
+        "_validate": {
+          "type": "sendTo",
+          "label": "Gespeicherte Einstellungen testen",
+          "command": "nativeValidate",
+          "jsonData": "{}",
+          "variant": "outlined",
+          "xs": 12,
+          "sm": 6
+        },
+        "_homeSection": {
+          "type": "header",
+          "text": "Heimatposition",
+          "size": 3,
+          "sm": 12
+        },
+        "_location": {
+          "type": "textSendTo",
+          "label": "ioBroker-Systemstandort",
+          "command": "nativeLocation",
+          "data": {},
+          "container": "text",
+          "sm": 12
+        },
+        "_locationHelp": {
+          "type": "staticText",
+          "text": "Breitengrad und Längengrad werden aus den ioBroker-Systemeinstellungen übernommen.",
+          "sm": 12
+        },
+        "_radii": {
+          "type": "header",
+          "text": "Entfernungsradien",
+          "size": 3,
+          "sm": 12
+        },
+        "home": {
+          "type": "number",
+          "label": "Heimradius",
+          "min": 50,
+          "max": 99998,
+          "step": 1,
+          "help": "Mindestens 50 m mit Heim-WLAN, sonst 100 m.",
+          "xs": 12,
+          "sm": 4,
+          "unit": "m",
+          "validator": "Number.isInteger(Number(data.home)) && Number(data.home) >= (String(data.wifi || \"\").trim() ? 50 : 100) && Number(data.home) <= 99998",
+          "validatorNoSaveOnError": true,
+          "validatorErrorText": "Ganze Meter: mit Heim-WLAN mindestens 50 m, ohne mindestens 100 m."
+        },
+        "near": {
+          "type": "number",
+          "label": "Nahradius",
+          "min": 51,
+          "max": 99999,
+          "step": 1,
+          "help": "Zwischen Heim- und Nahradius: In der Nähe (NEARBY).",
+          "xs": 12,
+          "sm": 4,
+          "unit": "m",
+          "validator": "Number.isInteger(Number(data.near)) && Number(data.near) > Number(data.home) && Number(data.near) <= 99999",
+          "validatorNoSaveOnError": true,
+          "validatorErrorText": "Ganze Meter: Nahradius muss größer als der Heimradius sein."
+        },
+        "far": {
+          "type": "number",
+          "label": "Äußerer Radius",
+          "min": 52,
+          "max": 100000,
+          "step": 1,
+          "help": "Bei Annäherung innerhalb dieses Radius: Auf dem Heimweg (RETURNING), sonst Abwesend (AWAY).",
+          "xs": 12,
+          "sm": 4,
+          "unit": "m",
+          "validator": "Number.isInteger(Number(data.far)) && Number(data.far) > Number(data.near) && Number(data.far) <= 100000",
+          "validatorNoSaveOnError": true,
+          "validatorErrorText": "Ganze Meter: äußerer Radius muss größer als der Nahradius sein."
+        },
+        "_radiusHelp": {
+          "type": "staticText",
+          "text": "Ganze Meter; Heimradius mindestens 50 m mit Heim-WLAN, sonst 100 m. Die Radien müssen aufsteigen. Ändere Werte bei bereits registrierten Geräten auch in der App.",
+          "sm": 12
+        },
+        "_network": {
+          "type": "header",
+          "text": "Heimnetzwerke und Statusüberwachung",
+          "size": 3,
+          "sm": 12
+        },
+        "wifi": {
+          "type": "text",
+          "label": "Heim-WLANs (eine SSID pro Zeile, optional)",
+          "minRows": 3,
+          "maxRows": 6,
+          "xs": 12,
+          "sm": 8
+        },
+        "timeout": {
+          "type": "number",
+          "label": "Statusablauf",
+          "min": 360,
+          "max": 86400,
+          "step": 1,
+          "unit": "s",
+          "help": "Ohne aktuelle Meldung wechselt der Status zu UNKNOWN.",
+          "xs": 12,
+          "sm": 4
+        },
+        "_saveHelp": {
+          "type": "staticText",
+          "text": "Bitte geänderte Einstellungen speichern und die Instanz starten, bevor du Bewohner einlädst.",
+          "sm": 12
+        },
+        "_safety": {
+          "type": "staticText",
+          "text": "Nur für Komfortautomation – nicht für Alarmanlagen oder Zutrittssteuerung.",
+          "sm": 12
+        },
+        "_migrationHeading": {
+          "type": "header",
+          "text": "Einmaliger Umstieg von GeoCheck (optional)",
+          "size": 3,
+          "sm": 12
+        },
+        "migrateGeoCheck": {
+          "type": "checkbox",
+          "label": "Bewohner der gestoppten GeoCheck-Instanz übernehmen – gleicher Empfangsbot-Token bestätigt",
+          "sm": 12
+        },
+        "_migrationHelp": {
+          "type": "staticText",
+          "text": "Nur für bestehende GeoCheck-Installationen: Alte Instanz deaktivieren, Backup erstellen und denselben Empfangsbot-Token sowie die übrigen Einstellungen hier eintragen. Die Instanznummer muss gleich sein. Mit dem Haken bestätigst du, dass derselbe Empfangsbot-Token eingetragen ist. Der verschlüsselte Bewohnerbestand wird einmalig kopiert. Ein vorhandener ioDaho-Bestand wird niemals überschrieben.",
+          "sm": 12
+        }
+      }
+    },
+    "residents": {
+      "type": "panel",
+      "label": "Bewohner",
+      "items": {
+        "_cards": {
+          "type": "custom",
+          "url": "custom/residents-v100.js",
+          "name": "ioDahoResidents100/Components/Residents",
+          "bundlerType": "module",
+          "i18n": false,
+          "sm": 12,
+          "guiApi": 2
+        }
+      }
+    },
+    "androidApp": {
+      "type": "panel",
+      "label": "Android-App",
+      "items": {
+        "_download": {
+          "type": "custom",
+          "url": "custom/residents-v100.js",
+          "name": "ioDahoResidents100/Components/AppDownload",
+          "bundlerType": "module",
+          "i18n": false,
+          "sm": 12,
+          "guiApi": 2
+        }
+      }
+    },
+    "standardResidents": {
+      "type": "panel",
+      "label": "Standardverwaltung",
+      "items": {
+        "_dm": {
+          "type": "deviceManager",
+          "sm": 12,
+          "smallCards": false,
+          "style": {
+            "width": "100%",
+            "height": "100%",
+            "overflow": "hidden"
+          }
+        }
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "overflow": "hidden"
+      },
+      "innerStyle": {
+        "width": "100%",
+        "height": "100%",
+        "overflow": "hidden"
+      }
+    }
+  },
+  "i18n": {}
+}

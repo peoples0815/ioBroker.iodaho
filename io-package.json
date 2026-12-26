@@ -1,0 +1,101 @@
+{
+  "common": {
+    "name": "iodaho",
+    "version": "1.0.0",
+    "titleLang": {
+      "de": "ioDaho",
+      "en": "ioDaho"
+    },
+    "desc": {
+      "de": "Anwesenheitserkennung für dein smartes „Dahoam“",
+      "en": "Presence detection for your smart home"
+    },
+    "authors": [
+      "peoples0815"
+    ],
+    "license": "GPL-3.0-only",
+    "mode": "daemon",
+    "platform": "Javascript/Node.js",
+    "main": "main.js",
+    "icon": "iodaho.svg",
+    "enabled": false,
+    "extIcon": "https://raw.githubusercontent.com/peoples0815/ioBroker.iodaho/main/admin/iodaho.svg",
+    "type": "iot-systems",
+    "connectionType": "cloud",
+    "dataSource": "push",
+    "messagebox": true,
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ],
+    "globalDependencies": [
+      {
+        "admin": ">=7.8.20"
+      }
+    ],
+    "news": {
+      "1.0.0": {
+        "de": "First Release – Anwesenheitserkennung für dein smartes „Dahoam“.",
+        "en": "First Release – presence detection for your smart home."
+      }
+    },
+    "materialize": false,
+    "eraseOnUpload": true,
+    "supportedMessages": {
+      "custom": true,
+      "deviceManager": true
+    },
+    "webComponents": [
+      "webcomponents/history.json"
+    ],
+    "licenseInformation": {
+      "license": "GPL-3.0-only",
+      "type": "free"
+    }
+  },
+  "native": {
+    "token": "",
+    "home": 150,
+    "near": 1000,
+    "far": 10000,
+    "wifi": "",
+    "timeout": 900,
+    "ownerId": "",
+    "migrateGeoCheck": false
+  },
+  "protectedNative": [
+    "token",
+    "apiHash"
+  ],
+  "encryptedNative": [
+    "token",
+    "apiHash"
+  ],
+  "instanceObjects": [
+    {
+      "_id": "info",
+      "type": "channel",
+      "common": {
+        "name": "Information"
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.connection",
+      "type": "state",
+      "common": {
+        "name": "Telegram verbunden",
+        "type": "boolean",
+        "role": "indicator.connected",
+        "read": true,
+        "write": false,
+        "def": false
+      },
+      "native": {}
+    }
+  ]
+}
