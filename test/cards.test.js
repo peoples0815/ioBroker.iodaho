@@ -55,7 +55,7 @@ test('native JSONConfig and module federation bridge use the host React/MUI, wit
  const schema=require('../admin/jsonConfig.json'),item=schema.items.residents.items._cards;
  assert.equal(item.type,'custom');assert.equal(item.bundlerType,'module');assert.equal(item.guiApi,2);
  assert.ok(fs.existsSync(path.join(__dirname,'../admin',item.url)));
- assert.equal(schema.items.standardResidents.items._dm.type,'deviceManager');
+ assert.ok(!schema.items.standardResidents);
  const js=fs.readFileSync(path.join(__dirname,'../admin',item.url),'utf8');assert.match(js,/width:320,maxWidth:'100%',height:280/);assert.match(js,/subscribe/);assert.match(js,/cardsOverview/);assert.match(js,/cardsAction/);assert.doesNotMatch(js,/dangerouslySetInnerHTML/);
 });
 test('resident component structure renders a compact card, masked ID and live history; stale status is not HOME',async()=>{

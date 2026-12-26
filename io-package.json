@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "iodaho",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "titleLang": {
       "de": "ioDaho",
       "en": "ioDaho"
@@ -38,6 +38,10 @@
       }
     ],
     "news": {
+      "1.0.1": {
+        "de": "Bewohnerverwaltung vereinfacht; die zusätzliche Standardverwaltung und der einmalige GeoCheck-Übernahmebereich werden ausgeblendet.",
+        "en": "Simplified resident management; removed the redundant management tab and one-time GeoCheck migration controls."
+      },
       "1.0.0": {
         "de": "First Release – Anwesenheitserkennung für dein smartes „Dahoam“.",
         "en": "First Release – presence detection for your smart home."

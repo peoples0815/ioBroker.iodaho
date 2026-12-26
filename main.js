@@ -18,7 +18,7 @@ class ioDaho extends utils.Adapter{
   const dir=utils.getAbsoluteInstanceDataDir(this);await fs.mkdir(dir,{recursive:true,mode:0o700});this.file=path.join(dir,'residents.enc');
   try{const b=await fs.readFile(this.file);const d=crypto.createDecipheriv('aes-256-gcm',this.storeKey,b.subarray(0,12));d.setAuthTag(b.subarray(12,28));const data=JSON.parse(Buffer.concat([d.update(b.subarray(28)),d.final()]));
    this.offset=data.offset||0;this.records=new Map(data.records.map(r=>[r.person,r]));
-   if(this.config.migrateGeoCheck===true)this.log.info('ioDaho-Bestand bereits vorhanden; GeoCheck wird nicht erneut übernommen. Übernahmehaken kann entfernt werden.');
+   if(this.config.migrateGeoCheck===true)this.log.info('ioDaho-Bestand bereits vorhanden; GeoCheck wird nicht erneut übernommen.');
   }catch(e){
    if(e.code!=='ENOENT')throw e;
    if(this.config.migrateGeoCheck===true){

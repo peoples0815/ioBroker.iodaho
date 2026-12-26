@@ -6,7 +6,7 @@ export function init(shared={}){scope=shared;}
 async function shared(name){
  const entries=Object.entries(scope[name]||{}).filter(([,v])=>typeof v?.get==='function')
  .sort(([a,x],[b,y])=>Number(!!y.loaded)-Number(!!x.loaded)||b.localeCompare(a,undefined,{numeric:true}));
- if(!entries.length)throw Error('ioBroker Admin stellt '+name+' nicht zur Verfügung. Standardverwaltung verwenden.');
+ if(!entries.length)throw Error('ioBroker Admin stellt '+name+' nicht zur Verfügung. Admin-Oberfläche neu laden.');
  const factory=await entries[0][1].get();return factory();
 }
 export async function get(name){
@@ -165,7 +165,7 @@ export function makeResidents(R,M){
    h('div',{style:{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',marginBottom:16}},
     h(Button,{variant:'contained',size:'small',disabled,onClick:()=>{setPerson('');open({kind:'new',title:'Bewohner hinzufügen'});}},'＋  Bewohner hinzufügen'),
     h(Button,{variant:'outlined',size:'small',disabled:busy,onClick:()=>void update.current()},'↻  Aktualisieren')),
-   error&&h(Alert,{severity:'warning',style:{marginBottom:12}},error+' Die Standardverwaltung steht als Rückfalloption zur Verfügung.'),
+   error&&h(Alert,{severity:'warning',style:{marginBottom:12}},error+' Bitte Admin-Oberfläche neu laden und die Instanz prüfen.'),
    !loaded&&!error&&h('div',{style:{padding:12}},'Bewohner werden geladen …'),
    loaded&&!rows.length&&!error&&h('div',{style:{padding:'12px 0'}},'Noch keine Bewohner vorhanden.'),
    h('div',{style:{display:'flex',flexWrap:'wrap',alignItems:'flex-start',justifyContent:'flex-start',gap:16}},

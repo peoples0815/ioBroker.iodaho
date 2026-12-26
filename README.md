@@ -1,11 +1,11 @@
-# ioDaho – ioBroker-Adapter V1.0.0
+# <img src="admin/iodaho.svg" width="44" height="44" align="middle" alt="ioDaho-Logo"> ioDaho
 
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
-ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V1.0.0 empfohlen mit der [Android-App V1.0.0](https://github.com/peoples0815/ioDaho). Persönliche Telegram-Benutzersitzungen werden nicht unterstützt.
+ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V1.0.1 empfohlen mit der [Android-App V1.0.0](https://github.com/peoples0815/ioDaho). Persönliche Telegram-Benutzersitzungen werden nicht unterstützt.
 
 > [!IMPORTANT]
 > **Kompatibilität:** Es werden ausschließlich persönliche Sendebots unterstützt. Alte persönliche Telegram-Registrierungen bleiben deaktiviert. UNKNOWN und available=false bedeuten nicht sicher abwesend. Bereits freigegebene GeoCheck-Sendebots können beim Umstieg aus dem verschlüsselten Bestand übernommen werden.
@@ -63,11 +63,12 @@ Telegram-Funktionen siehe [Bot API](https://core.telegram.org/bots/api). Die dir
 
 ## Bewohner verwalten
 
+Alle Aktionen stehen im Reiter **Bewohner** zur Verfügung.
+
 - **Sperren / Freigeben:** Empfang vorübergehend unterbinden bzw. wieder aktivieren.
 - **Neu registrieren:** neue Sendebot-Zuordnung, neue persönliche Verschlüsselungsdaten und neuer QR-Code. Historie, Datenpunktpfad und bisheriges Profilbild bleiben erhalten. Die alte Registrierung wird ungültig.
 - **Widerrufen:** bisherige Registrierung und Schlüssel ungültig machen. Bei verwalteten Bots wird nach Möglichkeit auch der Telegram-Token erneuert; bei manuell zugeordneten Bots den Token zusätzlich über BotFather widerrufen.
 - **Löschen:** Bewohner und dessen Datenpunkte einschließlich Historie löschen.
-- **Standardverwaltung:** native Geräteverwaltung als Rückfall.
 
 ## Bewohnerkarten
 
@@ -76,6 +77,8 @@ Telegram-Funktionen siehe [Bot API](https://core.telegram.org/bots/api). Die dir
 Die vorhandene Designvorschau stammt aus der GeoCheck-Entwicklungsphase; sie zeigt das unveränderte kompakte Kartendesign, noch mit alter Beschriftung. In der aktuellen Oberfläche kommen direkte Sendebot-Erstellung im Telegram-Chat, Statusanzeige, Erstellungs-QR als Alternative, Link-Kopierfunktion und der Hinweis auf die notwendige Neuregistrierung bei Alteinträgen hinzu.
 
 ## Umstieg bestehender GeoCheck-Installationen
+
+> Die einmalige Übernahme im Einstellungsmenü war in Adapter V1.0.0 verfügbar. Ab V1.0.1 ist der Bereich ausgeblendet. Bereits übernommene Bewohner bleiben beim Update erhalten. Falls noch eine Altinstallation umgestellt werden muss, zuerst mit V1.0.0 migrieren und den Übernahmehaken entfernen; anschließend auf V1.0.1 aktualisieren.
 
 > [!IMPORTANT]
 > Die beiden Adapter haben verschiedene Namen und Datenpunktpfade. Die Übernahme erfolgt bewusst einmalig und nur auf demselben ioBroker-Host mit derselben Instanznummer (z. B. geocheck.0 → iodaho.0). Keine parallelen Abfragen desselben Empfangsbots.
@@ -106,7 +109,7 @@ Nach standardmäßig 900 Sekunden ohne akzeptierte Nachricht wird der Status UNK
 
 Das auf dem Smartphone ausgewählte Profilbild wird automatisch nach erfolgreicher Bewohnerfreigabe synchronisiert. Die App informiert bei der Auswahl über die Übertragung, fordert aber keine zusätzliche Bestätigung an. Ein kleines zugeschnittenes JPEG (maximal 128 × 128 Pixel, maximal 2.100 Bytes; bei komplexen Bildern kleiner) wird verschlüsselt übertragen. Die Originaldatei bzw. ihre Metadaten verlassen das Smartphone nicht. ioBroker zeigt das Bild als Bewohner-Icon; das lokale ioBroker-Kanalobjekt enthält die kleine Bildkopie. Der Schlüssel verbleibt im verschlüsselten Registrierungsbestand. Nach erfolgreicher Quittierung werden unveränderte Bilder nicht erneut gesendet. Beim Widerruf oder Löschen wird die bisherige Bildkopie entfernt; bei einer Bestandsübernahme bleibt sie zunächst erhalten.
 
-Die Karte zeigt eine farbige, minutengenaue Zeitleiste auf Basis der tatsächlichen Statuswechsel der letzten 24 oder 48 Stunden. Unter **⋮ → Details / Historie** sind die letzten 20 Wechsel sichtbar. In der Standardverwaltung öffnet **Historie** weiterhin die Stundenübersicht. Die Zeitangaben der kompakten Ansicht verwenden die lokale Zeitzone des Browsers.
+Die Karte zeigt eine farbige, minutengenaue Zeitleiste auf Basis der tatsächlichen Statuswechsel der letzten 24 oder 48 Stunden. Unter **⋮ → Details / Historie** sind die letzten 20 Wechsel sichtbar. Die Zeitangaben der kompakten Ansicht verwenden die lokale Zeitzone des Browsers.
 
 Die Aufzeichnung beginnt **mit Installation des neuen Adapters**. Frühere, nicht gespeicherte Zeiträume werden als „Keine Daten“ dargestellt. Nur Änderungen des Status (einschließlich UNKNOWN bei Ablauf) werden protokolliert, nicht GPS-Koordinaten oder jeder Heartbeat. Die Historie wird auf 48 Stunden und zusätzlich 2.048 Statuswechsel pro Bewohner begrenzt. Bei extrem vielen Wechseln fehlt die älteste Teilstrecke und wird als nicht aufgezeichnet dargestellt. Beim Neu-Registrieren bleibt die bisherige Historie erhalten; beim Löschen wird sie entfernt. Die Daten im Historienobjekt sind für ioBroker-Berechtigte sichtbar; keine Historienadapter/SQL-Datenbank nötig.
 
@@ -122,7 +125,7 @@ Beispiel für den Datenpunkt history:
 
 Der Adapter bringt ein gemeinsames, schreibgeschütztes Widget im Format der nativen ioBroker-Webkomponenten mit. Es benötigt keine zusätzliche Adapterinstanz und keine eigene Verbindung; es verwendet die bereits vorhandene ioBroker-Verbindung.
 
-1. ioDaho V1.0.0 installieren. Falls nötig `iob upload iodaho` ausführen.
+1. ioDaho V1.0.x installieren. Falls nötig `iob upload iodaho` ausführen.
 2. VIS-Editor neu öffnen. Voraussetzung ist eine VIS-Version mit Unterstützung für ioBroker-Webkomponenten (VIS-1 ab 1.6.1, VIS-2 mit Unterstützung für `common.webComponents`).
 3. In der Widget-Auswahl unter **webcomponents / Web components** nach **ioDaho Bewohnerkarte** suchen.
 4. Als Historien-Datenpunkt z. B. `iodaho.0.residents.MaxMustermann.history` auswählen.
@@ -153,6 +156,7 @@ Individuelle AES-256-GCM-Schlüssel, registrierte Bot-IDs und Zeitstempelprüfun
 
 | Adapter | Android-App | Veröffentlichung |
 |---|---|---|
+| **1.0.1** | **1.0.x** | Aufgeräumte Administration: zusätzlicher Standardverwaltungsreiter und einmaliger Übernahmebereich entfernt. Bestehende Bewohner, Einstellungen und Download-QR bleiben unverändert. |
 | **1.0.0** | **1.0.x** | **First Release** – erste öffentliche ioDaho-Version. Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen/Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte, Download-QR und optionale GeoCheck-Bestandsübernahme. |
 
 ## Lizenz / License
