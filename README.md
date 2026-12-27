@@ -1,25 +1,24 @@
-<h1>
-  <img src="./admin/iodaho.svg" width="80" height="80" alt="ioDaho-Logo" align="left" />
-  ioDaho<br>
-  <sub>IoB - Adapter</sub>
-</h1>
+<h1><img src="./admin/iodaho.svg" width="72" height="72" align="left" alt="ioDaho-Logo" /> ioDaho<br /><sub>ioBroker-Adapter</sub></h1>
 
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
 ![Android](https://img.shields.io/badge/Android-1.0.0-3579b5)
 ![Adapter](https://img.shields.io/badge/Adapter-1.0.1-3579b5)
-![APK-Downloads](https://img.shields.io/github/downloads/peoples0815/ioDaho/total?label=APK-Downloads&color=4c9d35)
-![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)
+[![APK-Downloads](https://img.shields.io/github/downloads/peoples0815/ioDaho/total?label=APK-Downloads&color=4c9d35)](https://github.com/peoples0815/ioDaho/releases)
+[![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)](LICENSE)
 
-Entwickler: peoples0815
+**Adapter V1.0.1** · Versionsstand: 26.12.2026
+
+Entwickler: **peoples0815**  
+Entwicklungsunterstützung: OpenAI ChatGPT
 
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
-ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V1.0.1 empfohlen mit der [Android-App V1.0.0](https://github.com/peoples0815/ioDaho). Persönliche Telegram-Benutzersitzungen werden nicht unterstützt.
+ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V1.0.1 empfohlen mit der [Android-App V1.0.0](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
 
 > [!IMPORTANT]
-> **Kompatibilität:** Es werden ausschließlich persönliche Sendebots unterstützt. Alte persönliche Telegram-Registrierungen bleiben deaktiviert. UNKNOWN und available=false bedeuten nicht sicher abwesend. Bereits freigegebene GeoCheck-Sendebots können beim Umstieg aus dem verschlüsselten Bestand übernommen werden.
+> **Kompatibilität:** ioDaho-Adapter V1.0.x und Android V1.0.x verwenden persönliche Sendebots. UNKNOWN und available=false bedeuten nicht sicher abwesend.
 
 ## Voraussetzungen und Installation
 
@@ -27,7 +26,7 @@ ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Tel
 - Internetzugang zu Telegram; keine öffentliche Portfreigabe, kein MQTT, kein separater Telegram-Adapter.
 - Ein Telegram-Empfangsbot. Den Token ausschließlich im ioDaho-Adapter hinterlegen.
 - Installieren bzw. aktualisieren über die [ioDaho-Adapter-Repository-URL](https://github.com/peoples0815/ioBroker.iodaho) im ioBroker-Admin. Bei einem privaten Repository sind entsprechend berechtigter Zugriff und die bisher verwendete Installationsmethode nötig.
-- Vor einer Aktualisierung: ioBroker-Backup einschließlich Instanzdaten. Nicht deinstallieren, damit die verschlüsselten Bewohnerdaten erhalten bleiben. Bei veralteter Admin-Oberfläche `iob upload iodaho` ausführen und Admin neu laden.
+- Vor einer Aktualisierung: ioBroker-Backup einschließlich Instanzdaten. Nicht deinstallieren, damit die verschlüsselten Bewohnerdaten erhalten bleiben. Bei Darstellungsproblemen nach einem Update `iob upload iodaho` ausführen und Admin neu laden.
 
 ## Android-App herunterladen und aktualisieren
 
@@ -47,7 +46,7 @@ Der öffentliche Download-QR enthält ausschließlich den Download-Link. Einladu
 
 1. Als Administrator in [@BotFather](https://t.me/BotFather) mit `/newbot` einmalig Empfangsbot erstellen oder bisherigen ioDaho-Bot verwenden.
 2. Token unter **Instanzen → iodaho.0 → Einstellungen** eintragen. Kein zweiter Adapter darf diesen Bot abfragen.
-3. Empfangsbot in der Telegram-App des Administrators öffnen und einmal **Start** drücken. Im privaten Chat mit dem Empfangsbot `/id` senden. Er antwortet mit der eigenen numerischen Telegram-ID (nicht dem @Benutzernamen). Diese ID manuell in den Adaptereinstellungen hinterlegen. Die Abfrage selbst erteilt keine Berechtigung und legt keinen Bewohner an. Falls eine falsche Administrator-ID gespeichert wurde, zunächst das Feld in ioBroker leeren und speichern. Ohne ID steht nur der bisherige QR-/Link-Ablauf zur Verfügung.
+3. Empfangsbot in der Telegram-App des Administrators öffnen und einmal **Start** drücken. Im privaten Chat mit dem Empfangsbot `/id` senden. Er antwortet mit der eigenen numerischen Telegram-ID (nicht dem @Benutzernamen). Diese ID manuell in den Adaptereinstellungen hinterlegen. Die Abfrage selbst erteilt keine Berechtigung und legt keinen Bewohner an. Falls eine falsche Administrator-ID gespeichert wurde, zunächst das Feld in ioBroker leeren und speichern. Ohne ID steht die QR-/Link-Alternative zur Verfügung.
 4. Heimatposition in den allgemeinen ioBroker-Systemeinstellungen hinterlegen; der Adapter liest diese automatisch.
 5. Radien und optional die Heim-WLANs (eine SSID pro Zeile) festlegen.
 6. Speichern, Adapter starten, **Gespeicherte Einstellungen testen**. Die offizielle Telegram Bot API aktiviert Bot-zu-Bot-Modus und Bot-Verwaltung.
@@ -59,7 +58,7 @@ Alle Abstände beziehen sich auf die Heimatposition, sind in ganzen Metern einzu
 
 ## Bewohner hinzufügen und freigeben
 
-1. Tab **Bewohner → Bewohner hinzufügen**. Namen eingeben, z. B. MaxMustermann, und **Sendebot vorbereiten** anklicken. Ein deaktivierter Altbewohner erhält stattdessen **Neue Einladung**.
+1. Tab **Bewohner → Bewohner hinzufügen**. Namen eingeben, z. B. MaxMustermann, und **Sendebot vorbereiten** anklicken.
 2. Bei hinterlegter Administrator-ID verschickt ioDaho automatisch eine Nachricht direkt in den privaten Telegram-Chat des Empfangsbots. Dort die Schaltfläche **Sendebot erstellen – Name** wählen und die Erstellung bestätigen. Den vorgeschlagenen Bot-Benutzernamen unverändert lassen. Der Browser muss nicht geöffnet werden.
 3. Der Adapter erkennt den neuen Bot, übernimmt seinen Token und aktiviert die Bot-zu-Bot-Kommunikation. Im offenen ioBroker-Dialog wird der Status alle fünf Sekunden geprüft: Anfrage zugestellt → Bot erkannt / Übernahme läuft → ioDaho-QR bereit. Nach erfolgreicher Übernahme erhält der Administrator zusätzlich eine Telegram-Nachricht. **ioDaho-QR anzeigen** anklicken. Wenn die Übernahme fehlschlägt, **Übernahme erneut versuchen** wählen, keinen zweiten Bot erstellen. Bei fehlender Zustellung zuerst Start und Administrator-ID prüfen, dann nach mindestens 30 Sekunden erneut senden oder **Alternative: QR-Code / Link** verwenden.
 4. Falls Telegram die automatische Erstellung nicht ermöglicht, bei BotFather einen separaten Sendebot manuell anlegen und über **Sendebot-Token zuordnen** im Bewohner-Menü hinterlegen. Keine gemeinsame Wiederverwendung des Empfangsbot-Tokens.
@@ -83,26 +82,9 @@ Alle Aktionen stehen im Reiter **Bewohner** zur Verfügung.
 
 ## Bewohnerkarten
 
-![ioDaho Bewohnerkarten](docs/screenshots/geocheck-bewohnerkarten.png)
+![ioDaho Bewohnerkarten](docs/screenshots/iodaho-bewohnerkarten.png)
 
-Die vorhandene Designvorschau stammt aus der GeoCheck-Entwicklungsphase; sie zeigt das unveränderte kompakte Kartendesign, noch mit alter Beschriftung. In der aktuellen Oberfläche kommen direkte Sendebot-Erstellung im Telegram-Chat, Statusanzeige, Erstellungs-QR als Alternative, Link-Kopierfunktion und der Hinweis auf die notwendige Neuregistrierung bei Alteinträgen hinzu.
-
-## Umstieg bestehender GeoCheck-Installationen
-
-> Die einmalige Übernahme im Einstellungsmenü war in Adapter V1.0.0 verfügbar. Ab V1.0.1 ist der Bereich ausgeblendet. Bereits übernommene Bewohner bleiben beim Update erhalten. Falls noch eine Altinstallation umgestellt werden muss, zuerst mit V1.0.0 migrieren und den Übernahmehaken entfernen; anschließend auf V1.0.1 aktualisieren.
-
-> [!IMPORTANT]
-> Die beiden Adapter haben verschiedene Namen und Datenpunktpfade. Die Übernahme erfolgt bewusst einmalig und nur auf demselben ioBroker-Host mit derselben Instanznummer (z. B. geocheck.0 → iodaho.0). Keine parallelen Abfragen desselben Empfangsbots.
-
-1. Vollständiges ioBroker-Backup einschließlich der Instanzdaten erstellen. Werte für Empfangsbot-Token, Administrator-ID, drei Radien, WLAN-SSIDs und Statusablauf bereithalten. Nicht in GitHub oder Logs veröffentlichen.
-2. GeoCheck deaktivieren und warten, bis sein Lebenszeichen erloschen ist. Alte Instanz nicht löschen.
-3. ioDaho installieren und eine neue Instanz mit derselben Nummer anlegen. **Vor dem ersten Start** die Einstellungen aus der alten Instanz übernehmen: exakt denselben Empfangsbot-Token und die übrigen Felder eintragen. Der alte Token kann durch ioBroker vor anderen Adaptern verborgen sein; den Haken nur setzen, wenn der Token tatsächlich identisch ist. Der Systemstandort wird weiterhin aus ioBroker übernommen.
-4. Im Reiter Einstellungen unter **Einmaliger Umstieg von GeoCheck (optional)** den Haken für die Bewohnerübernahme setzen, speichern und starten. Die alte verschlüsselte Datei wird mit dem ioBroker-Systemschlüssel gelesen und unter dem neuen Instanznamen erneut verschlüsselt gespeichert; das Original bleibt unverändert. Freigegebene Sendebots, Bewohner, Schlüssel, Bilder, Historie und Telegram-Empfangsfortschritt bleiben erhalten.
-5. Im Log die erfolgreiche Übernahme und anschließend die neuen Bewohnerkarten sowie eingehende Meldungen kontrollieren. Danach den Übernahmehaken wieder entfernen. Der Adapter überschreibt niemals einen vorhandenen ioDaho-Bestand. Wenn der Import fehlschlägt, nicht die alte Instanz löschen; Stoppen, Einstellungen und Backup prüfen.
-6. Bei vorhandenen freigegebenen Sendebot-Registrierungen ist kein neuer QR-Code notwendig. Alte persönliche Telegram-Registrierungen werden deaktiviert und benötigen eine neue Einladung. Die erste ioDaho-APK manuell als Update auf den Geräten installieren (identische Android-App-ID und Signatur erforderlich).
-7. In Skripten, Alias-Zielen, VIS und Automationen auf die neuen Datenpunkte unter `iodaho.0.residents.<Name>` umstellen. Die alte Datenpunktstruktur und das bisherige Widget bleiben unberührt; für ioDaho die neue Bewohnerkarte wählen und den Historien-Datenpunkt neu zuordnen.
-
-Eine Bestandsübernahme ist für Neuinstallationen nicht erforderlich. Den Haken dafür ausgeschaltet lassen. Für einen Rückweg den neuen Adapter zuerst deaktivieren und ausschließlich das Backup bzw. die alte Instanz verwenden; währenddessen keine zweite Instanz mit demselben Telegram-Bot starten.
+Die Designvorschau zeigt die Bewohnerkarten der aktuellen ioDaho-Oberfläche mit fiktiven Beispieldaten. Sie ist eine Illustration, keine Originalaufnahme eines laufenden ioBroker-Systems.
 
 ## Datenpunkte
 Je angelegtem Bewohner entstehen fünf schreibgeschützte Datenpunkte:
@@ -118,11 +100,11 @@ Nach standardmäßig 900 Sekunden ohne akzeptierte Nachricht wird der Status UNK
 
 ## Profilbild und 48-Stunden-Historie
 
-Das auf dem Smartphone ausgewählte Profilbild wird automatisch nach erfolgreicher Bewohnerfreigabe synchronisiert. Die App informiert bei der Auswahl über die Übertragung, fordert aber keine zusätzliche Bestätigung an. Ein kleines zugeschnittenes JPEG (maximal 128 × 128 Pixel, maximal 2.100 Bytes; bei komplexen Bildern kleiner) wird verschlüsselt übertragen. Die Originaldatei bzw. ihre Metadaten verlassen das Smartphone nicht. ioBroker zeigt das Bild als Bewohner-Icon; das lokale ioBroker-Kanalobjekt enthält die kleine Bildkopie. Der Schlüssel verbleibt im verschlüsselten Registrierungsbestand. Nach erfolgreicher Quittierung werden unveränderte Bilder nicht erneut gesendet. Beim Widerruf oder Löschen wird die bisherige Bildkopie entfernt; bei einer Bestandsübernahme bleibt sie zunächst erhalten.
+Das auf dem Smartphone ausgewählte Profilbild wird automatisch nach erfolgreicher Bewohnerfreigabe synchronisiert. Die App informiert bei der Auswahl über die Übertragung, fordert aber keine zusätzliche Bestätigung an. Ein kleines zugeschnittenes JPEG (maximal 128 × 128 Pixel, maximal 2.100 Bytes; bei komplexen Bildern kleiner) wird verschlüsselt übertragen. Die Originaldatei bzw. ihre Metadaten verlassen das Smartphone nicht. ioBroker zeigt das Bild als Bewohner-Icon; das lokale ioBroker-Kanalobjekt enthält die kleine Bildkopie. Der Schlüssel verbleibt im verschlüsselten Registrierungsbestand. Nach erfolgreicher Quittierung werden unveränderte Bilder nicht erneut gesendet. Beim Widerruf oder Löschen wird die bisherige Bildkopie entfernt.
 
 Die Karte zeigt eine farbige, minutengenaue Zeitleiste auf Basis der tatsächlichen Statuswechsel der letzten 24 oder 48 Stunden. Unter **⋮ → Details / Historie** sind die letzten 20 Wechsel sichtbar. Die Zeitangaben der kompakten Ansicht verwenden die lokale Zeitzone des Browsers.
 
-Die Aufzeichnung beginnt **mit Installation des neuen Adapters**. Frühere, nicht gespeicherte Zeiträume werden als „Keine Daten“ dargestellt. Nur Änderungen des Status (einschließlich UNKNOWN bei Ablauf) werden protokolliert, nicht GPS-Koordinaten oder jeder Heartbeat. Die Historie wird auf 48 Stunden und zusätzlich 2.048 Statuswechsel pro Bewohner begrenzt. Bei extrem vielen Wechseln fehlt die älteste Teilstrecke und wird als nicht aufgezeichnet dargestellt. Beim Neu-Registrieren bleibt die bisherige Historie erhalten; beim Löschen wird sie entfernt. Die Daten im Historienobjekt sind für ioBroker-Berechtigte sichtbar; keine Historienadapter/SQL-Datenbank nötig.
+Die Aufzeichnung beginnt **mit der Einrichtung eines Bewohners**. Frühere, nicht gespeicherte Zeiträume werden als „Keine Daten“ dargestellt. Nur Änderungen des Status (einschließlich UNKNOWN bei Ablauf) werden protokolliert, nicht GPS-Koordinaten oder jeder Heartbeat. Die Historie wird auf 48 Stunden und zusätzlich 2.048 Statuswechsel pro Bewohner begrenzt. Bei extrem vielen Wechseln fehlt die älteste Teilstrecke und wird als nicht aufgezeichnet dargestellt. Beim Neu-Registrieren bleibt die bisherige Historie erhalten; beim Löschen wird sie entfernt. Die Daten im Historienobjekt sind für ioBroker-Berechtigte sichtbar; keine Historienadapter/SQL-Datenbank nötig.
 
 Beispiel für den Datenpunkt history:
 
@@ -151,24 +133,34 @@ Hinweis: Die Widget-Integration setzt aktuelle VIS-Versionen voraus. Ältere Ins
 ## Verbindungsprobleme
 
 - 409: anderer Adapter oder Webhook fragt den Bot ab. Nur ioDaho darf ihn empfangen.
-- Alter Dialog statt Bot-Erstellungs-QR: Adapterversion kontrollieren, bei Bedarf `iob upload iodaho` ausführen und Admin im Browser mit Strg+F5 neu laden.
+- Fehlender Bot-Erstellungs-QR: Im Bewohnerdialog die **Alternative: QR-Code / Link** ausklappen. Bei Darstellungsproblemen Admin im Browser neu laden.
 - Telegram lädt lange oder öffnet den Browser: Link kopieren, in Telegram bei Gespeicherte Nachrichten öffnen. Bei der Bestätigung den Status im Adapter prüfen. Bereits erkannte Bots nicht erneut erstellen.
 - Bot-Erstellung ausstehend: vorgeschlagenen Namen beibehalten, Telegram-ID des Administrators kontrollieren. Alternativ separaten Token manuell zuordnen.
-- **Neuregistrierung erforderlich:** alte persönliche Telegram-Registrierung wurde deaktiviert. Neue Einladung für ioDaho erstellen.
+- **Registrierung widerrufen oder Einladung abgelaufen:** Neue Einladung für ioDaho erstellen.
 - QR-Code abgelaufen: neu registrieren.
-- Keine App-Rückantwort: beide Bots müssen Bot-zu-Bot aktiviert haben; Freigabe, Bot-ID und Internet prüfen. Alte QR-Codes für persönliche Telegram-Benutzersitzungen werden nicht unterstützt.
+- Keine App-Rückantwort: beide Bots müssen Bot-zu-Bot aktiviert haben; Freigabe, Bot-ID und Internet prüfen.
 - Keine aktuellen Meldungen: App-Standortberechtigung, Akku-Einstellungen, Hintergrunddienst und WLAN prüfen; nach dem konfigurierten Statusablauf wird UNKNOWN gesetzt.
 
 ## Datenschutz
 
 Individuelle AES-256-GCM-Schlüssel, registrierte Bot-IDs und Zeitstempelprüfung. Die verschlüsselten Bewohnerdaten werden in den Instanzdaten gespeichert. Telegram sieht Metadaten; ioBroker speichert berechtigten Nutzern zugängliche Statuswechsel und kleine Profilbilder. QR-Einladungen nur direkt an die zugehörigen Bewohner weitergeben. Der Adapter ignoriert unregistrierte oder nicht authentifizierbare Chats. Personen müssen über die Auswertung informiert sein.
 
-## Versionshistorie
+## Versionshistorie und Kompatibilität
 
-| Adapter | Android-App | Veröffentlichung |
-|---|---|---|
-| **1.0.1** | **1.0.x** | Aufgeräumte Administration: zusätzlicher Standardverwaltungsreiter und einmaliger Übernahmebereich entfernt. Bestehende Bewohner, Einstellungen und Download-QR bleiben unverändert. |
-| **1.0.0** | **1.0.x** | **First Release** – erste öffentliche ioDaho-Version. Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen/Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte, Download-QR und optionale GeoCheck-Bestandsübernahme. |
+| Adapter | Versionsstand | Android-App | Änderungen |
+|---|---|---|---|
+| **1.0.1** | **26.12.2026** | **1.0.x** | Aufgeräumte Administration und vereinfachte Bewohnerverwaltung. Einstellungen, Bewohner und Download-QR bleiben beim Update erhalten. |
+| **1.0.0** | **26.12.2026** | **1.0.x** | **First Release** – Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen und Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte und Download-QR. |
+
+Die Versionsdaten sind Erstellungsstände; den tatsächlichen Veröffentlichungszeitpunkt zeigt die jeweilige [GitHub-Veröffentlichung](https://github.com/peoples0815/ioBroker.iodaho/releases).
+
+## Über dieses Projekt
+
+ioDaho ist ein privates, nicht kommerzielles Open-Source-Projekt, das der ioBroker-Community kostenlos zur Verfügung gestellt wird. Die App wird direkt über GitHub bereitgestellt; eine Veröffentlichung im Google Play Store ist nicht vorgesehen.
+
+Die Idee, Konzeption, Gestaltung und Erprobung erfolgen durch den Projektentwickler. Die Programmierung und Dokumentation entstanden mit Unterstützung künstlicher Intelligenz (OpenAI ChatGPT).
+
+Die Entwicklung erfolgt in der Freizeit. Es besteht kein Anspruch auf Support, Fehlerbehebungen, Aktualisierungen oder eine dauerhafte Weiterentwicklung. Anregungen und konstruktives Feedback aus der Community sind willkommen. Die gesetzlichen Bestimmungen und die Lizenzbedingungen bleiben unberührt.
 
 ## Lizenz / License
 
