@@ -150,6 +150,7 @@ Individuelle AES-256-GCM-Schlüssel, registrierte Bot-IDs und Zeitstempelprüfun
 |---|---|---|---|
 | **1.0.1** | **26.12.2026** | **1.0.x** | Aufgeräumte Administration und vereinfachte Bewohnerverwaltung. Einstellungen, Bewohner und Download-QR bleiben beim Update erhalten. |
 | **1.0.0** | **26.12.2026** | **1.0.x** | **First Release** – Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen und Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte und Download-QR. |
+| **0.x**   | **bis 26.12.2026** | ** -- ** | ** Vorversionen liefen unter einem anderen Projektnamen und waren nur für den eigenen Gebrauch ** |
 
 Die Versionsdaten sind Erstellungsstände; den tatsächlichen Veröffentlichungszeitpunkt zeigt die jeweilige [GitHub-Veröffentlichung](https://github.com/peoples0815/ioBroker.iodaho/releases).
 
