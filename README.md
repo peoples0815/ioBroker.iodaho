@@ -2,11 +2,11 @@
 
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
-![Android](https://img.shields.io/badge/Android-1.0.0-3579b5)
-![Adapter](https://img.shields.io/badge/Adapter-1.0.1-3579b5)
+![Android](https://img.shields.io/badge/Android-0.1.0-3579b5)
+![Adapter](https://img.shields.io/badge/Adapter-0.1.0-3579b5)
 [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)](LICENSE)
 
-**Adapter V1.0.1** · Versionsstand: 26.12.2026
+**Adapter V0.1.0** · Versionsstand: 29.12.2026
 
 Entwickler: **peoples0815**  
 Entwicklungsunterstützung: OpenAI ChatGPT
@@ -14,10 +14,10 @@ Entwicklungsunterstützung: OpenAI ChatGPT
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
-ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V1.0.1 empfohlen mit der [Android-App V1.0.0](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
+ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V0.1.0 empfohlen mit der [Android-App V0.1.0](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
 
 > [!IMPORTANT]
-> **Kompatibilität:** ioDaho-Adapter V1.0.x und Android V1.0.x verwenden persönliche Sendebots. UNKNOWN und available=false bedeuten nicht sicher abwesend.
+> **Kompatibilität:** ioDaho-Adapter V0.1.x und Android V0.1.x verwenden persönliche Sendebots. UNKNOWN und available=false bedeuten nicht sicher abwesend.
 
 ## 1. Voraussetzungen und Installation
 
@@ -33,9 +33,9 @@ Unter **Instanzen → ioDaho → Android-App** findest du den dauerhaften Downlo
 
 https://github.com/peoples0815/ioDaho/releases/latest/download/ioDaho.apk
 
-Der Download setzt ein veröffentlichtes, zugängliches GitHub-Release mit der Datei `ioDaho.apk` voraus. Bei privater Repository ist eine berechtigte GitHub-Anmeldung nötig. Test-APKs aus GitHub Actions sind noch keine veröffentlichten Releases. **Release / Änderungen** zeigt die jeweilige Versionshistorie. Die Versionsanzeige wird erst beim Öffnen des Reiters abgerufen, erfolgreiche Antworten maximal einmal pro Tag pro laufender Adapterinstanz; bei Netzwerkfehlern frühestens nach einer Stunde erneut. Der Download-QR ist auch ohne laufenden Adapter nutzbar und fordert keine zusätzlichen Datenpunkte an.
+Der Download setzt ein veröffentlichtes, zugängliches GitHub-Release mit der Datei `ioDaho.apk` voraus. Bei privater Repository ist eine berechtigte GitHub-Anmeldung nötig. Test-APKs aus GitHub Actions sind noch keine veröffentlichten Releases. **Release / Änderungen** zeigt die jeweilige Versionshistorie. Die Versionsanzeige wird erst beim Öffnen des Reiters abgerufen, erfolgreiche Antworten maximal einmal pro Tag pro laufender Adapterinstanz; bei Netzwerkfehlern frühestens nach einer Stunde erneut. Der Download-QR wird erst nach Bestätigung eines veröffentlichten Releases der neuen Versionsreihe angezeigt und fordert keine zusätzlichen Datenpunkte an.
 
-Beim Update die bestehende App nicht deinstallieren; eine mit demselben Schlüssel signierte, kompatible APK mit höherem Versionscode darüber installieren. Die persönliche Registrierung bleibt bestehen.
+Beim einmaligen Wechsel auf die App-ID `de.iodaho` ist eine Neuinstallation und Neuregistrierung nötig. Bei späteren Updates die bestehende App nicht deinstallieren; eine mit demselben Schlüssel signierte, kompatible APK mit höherem Versionscode darüber installieren. Die persönliche Registrierung bleibt bestehen.
 
 Der öffentliche Download-QR enthält ausschließlich den Download-Link. Einladungs- und Bot-Erstellungs-QR werden ebenfalls lokal erzeugt, mit hoher Fehlerkorrektur und einem kleinen ioDaho-Logo, sofern genügend Platz vorhanden ist. Die persönlichen Einladungen weiterhin nur direkt an den jeweiligen Bewohner geben.
 
@@ -60,7 +60,7 @@ Alle Abstände beziehen sich auf die Heimatposition, sind in ganzen Metern einzu
 2. Bei hinterlegter Administrator-ID verschickt ioDaho automatisch eine Nachricht direkt in den privaten Telegram-Chat des Empfangsbots. Dort die Schaltfläche **Sendebot erstellen – Name** wählen und die Erstellung bestätigen. Den vorgeschlagenen Bot-Benutzernamen unverändert lassen. Der Browser muss nicht geöffnet werden.
 3. Der Adapter erkennt den neuen Bot, übernimmt seinen Token und aktiviert die Bot-zu-Bot-Kommunikation. Im offenen ioBroker-Dialog wird der Status alle fünf Sekunden geprüft: Anfrage zugestellt → Bot erkannt / Übernahme läuft → ioDaho-QR bereit. Nach erfolgreicher Übernahme erhält der Administrator zusätzlich eine Telegram-Nachricht. **ioDaho-QR anzeigen** anklicken. Wenn die Übernahme fehlschlägt, **Übernahme erneut versuchen** wählen, keinen zweiten Bot erstellen. Bei fehlender Zustellung zuerst Start und Administrator-ID prüfen, dann nach mindestens 30 Sekunden erneut senden oder **Alternative: QR-Code / Link** verwenden.
 4. Falls Telegram die automatische Erstellung nicht ermöglicht, bei BotFather einen separaten Sendebot manuell anlegen und über **Sendebot-Token zuordnen** im Bewohner-Menü hinterlegen. Keine gemeinsame Wiederverwendung des Empfangsbot-Tokens.
-5. Bewohner scannt den persönlichen QR-Code in ioDaho V1.0.0. QR-Codes enthalten vertrauliche Zugangs- und Verschlüsselungsdaten, sind 15 Minuten gültig und nicht zur öffentlichen Weitergabe gedacht.
+5. Bewohner scannt den persönlichen QR-Code in ioDaho V0.1.0. QR-Codes enthalten vertrauliche Zugangs- und Verschlüsselungsdaten, sind 15 Minuten gültig und nicht zur öffentlichen Weitergabe gedacht.
 6. Bewohner startet den Verbindungstest. Im Adapter erscheint **Freigabe ausstehend**. Bot-ID kontrollieren, **Freigeben** anklicken und bestätigen.
 7. Die verschlüsselte Rückantwort erlaubt das Abschließen der App-Einrichtung. App-Überwachung starten. Keine persönliche Telegram-Anmeldung auf dem Smartphone erforderlich.
 
@@ -117,7 +117,7 @@ Beispiel für den Datenpunkt history:
 
 Der Adapter bringt ein gemeinsames, schreibgeschütztes Widget im Format der nativen ioBroker-Webkomponenten mit. Es benötigt keine zusätzliche Adapterinstanz und keine eigene Verbindung; es verwendet die bereits vorhandene ioBroker-Verbindung.
 
-1. ioDaho V1.0.x installieren. Falls nötig `iob upload iodaho` ausführen.
+1. ioDaho V0.1.x installieren. Falls nötig `iob upload iodaho` ausführen.
 2. VIS-Editor neu öffnen. Voraussetzung ist eine VIS-Version mit Unterstützung für ioBroker-Webkomponenten (VIS-1 ab 1.6.1, VIS-2 mit Unterstützung für `common.webComponents`).
 3. In der Widget-Auswahl unter **webcomponents / Web components** nach **ioDaho Bewohnerkarte** suchen.
 4. Als Historien-Datenpunkt z. B. `iodaho.0.residents.MaxMustermann.history` auswählen.
@@ -187,6 +187,7 @@ Aktualisierungen oder eine dauerhafte Weiterentwicklung.
 
 | Adapter | Versionsstand | Android-App | Änderungen |
 |---|---|---|---|
+| **0.1.0** | **29.12.2026** | **0.1.x** | Neustart der Versionsreihe; neue App-ID und abgesicherter Downloadkanal. |
 | **1.0.1** | **26.12.2026** | **1.0.x** | Aufgeräumte Administration und vereinfachte Bewohnerverwaltung. Einstellungen, Bewohner und Download-QR bleiben beim Update erhalten. |
 | **1.0.0** | **26.12.2026** | **1.0.x** | **First Release** – Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen und Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte und Download-QR. |
 | **0.x** | bis 26.12.2026 | – | Interne Entwicklungs- und Testphase unter einem früheren Projektnamen, ausschließlich für den privaten Gebrauch. |

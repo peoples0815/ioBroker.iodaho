@@ -235,10 +235,10 @@ export function makeAppDownload(R,M){
   },[socket,namespace]);
   const paper=palette.background?.paper||'transparent',border=palette.divider||'#dce3e9',muted=palette.text?.secondary||'#687582';
   const displayVersion=release&&/^\d+\.\d+\.\d+$/.test(release.version||'')?'V'+release.version:'—';
-  const available=release?.state==='available',missing=['missingApk','unavailable'].includes(release?.state);
+  const available=release?.state==='available'&&!release.stale,missing=['missingApk','unavailable'].includes(release?.state);
   const info=!release?'GitHub-Version wird geprüft …':release.stale?'Letzter bekannter Stand – GitHub derzeit nicht erreichbar.':
-   available?'APK veröffentlicht.':missing?'Noch kein öffentlich abrufbares Release mit ioDaho.apk. Zuerst eine Version auf GitHub veröffentlichen.':
-    'Versionsabfrage nicht verfügbar. Der Link bleibt unverändert. Instanz starten oder GitHub direkt öffnen.';
+   available?'APK veröffentlicht.':missing?'Noch kein öffentlich abrufbares ioDaho-Release der neuen Versionsreihe.':
+    'Versionsabfrage nicht verfügbar. Instanz starten oder GitHub direkt öffnen.';
   const linkProps={target:'_blank',rel:'noopener noreferrer',component:'a'};
   const line=(label,value)=>h('div',{style:{display:'flex',justifyContent:'space-between',gap:12,flexWrap:'wrap',padding:'8px 0',borderBottom:'1px solid '+border}},h('span',{style:{color:muted}},label),h('strong',{style:{fontWeight:500}},value));
   return h('section',{style:{padding:'10px 0',boxSizing:'border-box',maxWidth:900}},
@@ -246,21 +246,21 @@ export function makeAppDownload(R,M){
     h('img',{src:new URL('../iodaho.svg',import.meta.url).href,alt:'',width:48,height:48}),
     h('div',null,h('h2',{style:{fontSize:21,margin:0,fontWeight:600}},'ioDaho für Android'),h('div',{style:{color:muted,marginTop:4}},'Installation und Aktualisierung'))),
    h('div',{style:{display:'flex',flexWrap:'wrap',gap:24,alignItems:'flex-start',padding:16,border:'1px solid '+border,borderRadius:10,background:paper}},
-    h('div',{style:{flex:'0 1 270px',minWidth:0,textAlign:'center'}},
+    available&&h('div',{style:{flex:'0 1 270px',minWidth:0,textAlign:'center'}},
      h('img',{src:new URL('../iodaho-download.png',import.meta.url).href,alt:'Permanenter QR-Code zum Download der ioDaho-APK',style:{width:'100%',maxWidth:270,height:'auto',display:'block',margin:'0 auto',imageRendering:'pixelated',background:'#fff',borderRadius:6}}),
      h('div',{style:{fontSize:12,color:muted,marginTop:6}},'Mit der Smartphone-Kamera scannen')),
     h('div',{style:{flex:'1 1 290px',minWidth:0,fontSize:14}},
      h('h3',{style:{fontSize:17,margin:'2px 0 8px'}},'Aktuelle Android-Version'),
      line('Veröffentlichte Version',displayVersion),
      line('Veröffentlichung',release?.published?date(Date.parse(release.published)):'—'),
-     line('Adapter-Kompatibilität','ioDaho V1.0.x'),
+     line('Adapter-Kompatibilität','ioDaho V0.1.x'),
      h('p',{style:{lineHeight:1.55,margin:'12px 0'}},'Der QR-Code verweist dauerhaft auf die neueste veröffentlichte APK. Bei einem signierten Update bleiben die Einstellungen und die Registrierung erhalten.'),
      h(Alert,{severity:available&&!release.stale?'success':missing?'warning':'info',style:{marginBottom:12}},info),
      h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},
-      h(Button,{...linkProps,href:APK_URL,variant:'contained'},'APK herunterladen'),
+      available&&h(Button,{...linkProps,href:APK_URL,variant:'contained'},'APK herunterladen'),
       h(Button,{...linkProps,href:RELEASE_URL,variant:'outlined'},'Release / Änderungen'),
-      h(Button,{variant:'outlined',onClick:async()=>setFeedback(await copyCreationLink(APK_URL)?'Download-Link kopiert.':'Kopieren nicht möglich. Link unten markieren.')} ,'Link kopieren')),
-     h('input',{readOnly:true,value:APK_URL,onFocus:e=>e.target.select(),'aria-label':'Dauerhafter APK-Download-Link',style:{boxSizing:'border-box',marginTop:10,width:'100%',padding:8,font:'inherit',fontSize:12,border:'1px solid '+border,borderRadius:4,background:paper,color:'inherit'}}),
+      available&&h(Button,{variant:'outlined',onClick:async()=>setFeedback(await copyCreationLink(APK_URL)?'Download-Link kopiert.':'Kopieren nicht möglich. Link unten markieren.')} ,'Link kopieren')),
+     available&&h('input',{readOnly:true,value:APK_URL,onFocus:e=>e.target.select(),'aria-label':'Dauerhafter APK-Download-Link',style:{boxSizing:'border-box',marginTop:10,width:'100%',padding:8,font:'inherit',fontSize:12,border:'1px solid '+border,borderRadius:4,background:paper,color:'inherit'}}),
      feedback&&h('p',{role:'status',style:{margin:'6px 0'}},feedback))),
    h('p',{style:{color:muted,fontSize:13,lineHeight:1.55}},'Dieser öffentliche Download-QR enthält keine persönlichen Daten. Für die Einrichtung eines Bewohners den separaten Einrichtungs-QR unter „Bewohner“ verwenden.'),
    h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},

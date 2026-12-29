@@ -11,9 +11,10 @@ test('download image is deterministic, contains a logo, and matches permanent li
  assert.ok(img.data.some((v,i)=>i%4===1&&v===199));
  assert.match(Q.DOWNLOAD,/\/releases\/latest\/download\/ioDaho\.apk$/);
 });
-const release={tag_name:'v1.0.0',published_at:'2026-12-26T12:00:00Z',assets:[{name:'ioDaho.apk',state:'uploaded',size:123}]};
+const release={tag_name:'iodaho-v0.1.0',published_at:'2026-12-26T12:00:00Z',assets:[{name:'ioDaho.apk',state:'uploaded',size:123}]};
 test('only published full releases with the expected APK are marked available',()=>{
  assert.equal(parseRelease(release).state,'available');
+ assert.equal(parseRelease({...release,tag_name:'v1.0.0'}).state,'unavailable');
  assert.equal(parseRelease({...release,assets:[]}).state,'missingApk');
  assert.equal(parseRelease({...release,prerelease:true}).state,'unavailable');
  assert.equal(parseRelease({...release,draft:true}).state,'unavailable');
@@ -21,7 +22,7 @@ test('only published full releases with the expected APK are marked available',(
 test('release info cached one day, shared concurrent request and stale data preserved on temporary failure',async()=>{
  let time=1000000000,calls=0,broken=false;
  const lookup=createReleaseLookup(async(url,options)=>{calls++;assert.equal(url,API);assert.equal(options.redirect,'error');if(broken)throw Error('offline');return {ok:true,status:200,json:async()=>release};},()=>time);
- const [one,two]=await Promise.all([lookup(),lookup()]);assert.equal(one.version,'1.0.0');assert.deepEqual(one,two);assert.equal(calls,1);
+ const [one,two]=await Promise.all([lookup(),lookup()]);assert.equal(one.version,'0.1.0');assert.deepEqual(one,two);assert.equal(calls,1);
  time+=86399999;await lookup();assert.equal(calls,1);
  time++;broken=true;assert.equal((await lookup()).stale,true);assert.equal(calls,2);
  time+=3599999;await lookup();assert.equal(calls,2);
@@ -33,12 +34,12 @@ test('native app panel does not add states or configuration fields',()=>{
  assert.equal(item.url,config.items.residents.items._cards.url);
  assert.deepEqual(fs.readdirSync('admin/custom'),['residents-v100.js']);
 });
-test('download panel renders the local image and fixed links even when GitHub is offline',async()=>{
+test('download panel hides the old download when GitHub is offline',async()=>{
  global.HTMLElement=class{};global.customElements={get(){return null;},define(){}};
  const mod=await import('../admin/custom/residents-v100.js');
  const R={createElement:(type,props,...children)=>({type,props,children}),useEffect(){},useState(initial){return [initial===null?{state:'offline'}:initial,()=>{}];}};
  const component=mod.makeAppDownload(R,{Button:'button',Alert:'alert'}),tree=component({instance:0});
  const output=JSON.stringify(tree);
- assert.match(output,/iodaho-download\.png/);assert.match(output,/\/releases\/latest\/download\/ioDaho\.apk/);
+ assert.doesNotMatch(output,/iodaho-download\.png/);assert.doesNotMatch(output,/\/releases\/latest\/download\/ioDaho\.apk/);
  assert.match(output,/Versionsabfrage nicht verfügbar/);assert.match(output,/keine persönlichen Daten/);
 });

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "iodaho",
-    "version": "1.0.1",
+    "version": "0.1.0",
     "titleLang": {
       "de": "ioDaho",
       "en": "ioDaho"
@@ -38,6 +38,10 @@
       }
     ],
     "news": {
+      "0.1.0": {
+        "de": "Neue Versionsreihe; kompatibel mit der neuen ioDaho-App. Bestehende Bewohner und Einstellungen bleiben erhalten.",
+        "en": "New version series; compatible with the new ioDaho app. Existing residents and settings are retained."
+      },
       "1.0.1": {
         "de": "Bewohnerverwaltung vereinfacht; die zusätzliche Standardverwaltung und der einmalige GeoCheck-Übernahmebereich werden ausgeblendet.",
         "en": "Simplified resident management; removed the redundant management tab and one-time GeoCheck migration controls."
