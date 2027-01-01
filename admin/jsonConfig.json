@@ -5,6 +5,15 @@
       "type": "panel",
       "label": "Einstellungen",
       "items": {
+        "_approvalNotice": {
+          "type": "custom",
+          "url": "custom/residents-v100.js",
+          "name": "ioDahoResidents100/Components/PendingApprovals",
+          "bundlerType": "module",
+          "i18n": false,
+          "sm": 12,
+          "guiApi": 2
+        },
         "_telegram": {
           "type": "header",
           "text": "Telegram",

@@ -102,3 +102,10 @@ test('ID discovery replies to own private sender only, does not grant administra
  a.nextIdReplyAt=0;a.config.ownerId='777';await a.process(m(778));assert.equal(sent.length,1,'other users ignored');
  await a.process(m(777));assert.equal(sent.length,2);
 });
+
+test('single transient poll timeout does not flicker connection',async()=>{
+ const a=factory(),states=[];a.bot='ExampleGeoBot';a.config={};a.log={info(){},debug(){},warn(){}};
+ a.setStateAsync=async(id,value)=>states.push(value);a.wait=async()=>{};
+ let n=0;a.api=async()=>{n++;if(n===2)throw Error('timeout');if(n===4){a.geoClosing=true;}return [];};
+ await a.poll();assert.deepEqual(states,[true]);
+});

@@ -96,3 +96,12 @@ test('creation dialog QR, direct Telegram URL and clipboard fallback are distinc
  assert.match(render('creating'),/Telegram-Sendebot-Erstellungslink/);assert.match(render('creating'),/Link kopieren/);assert.doesNotMatch(render('creating'),/ioDaho-QR anzeigen/);
  assert.match(render('invited'),/ioDaho-QR anzeigen/);assert.doesNotMatch(render('invited'),/Telegram-Sendebot-Erstellungslink/);
 });
+
+test('automatic QR requires the current invited revision and pending count excludes approved',async()=>{
+ const m=await import('../admin/custom/residents-v100.js');const dialog={kind:'createBot',person:'Test'},row={person:'Test',phase:'invited',revision:'new',expires:1000};
+ assert.equal(m.shouldOpenQr(dialog,row,false,false,'',900),true);
+ assert.equal(m.shouldOpenQr(dialog,row,false,false,'new',900),false);
+ assert.equal(m.shouldOpenQr(dialog,row,true,false,'',900),false);
+ assert.equal(m.shouldOpenQr(dialog,row,false,false,'',1001),false);
+ assert.equal(m.pendingCount([{phase:'pending'},{phase:'approved'},{phase:'pending'}]),2);
+});

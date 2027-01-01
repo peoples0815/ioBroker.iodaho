@@ -13,7 +13,7 @@ export async function get(name){
  if(name!=='./Components'&&name!=='Components')throw Error('Unknown ioDaho component '+name);
  const reactModule=await shared('react'),React=reactModule.default?.createElement?reactModule.default:reactModule;
  const materialModule=await shared('@mui/material'),M=materialModule.default?.Button?materialModule.default:materialModule;
- return ()=>({default:{Residents:makeResidents(React,M),AppDownload:makeAppDownload(React,M)}});
+ return ()=>({default:{Residents:makeResidents(React,M),AppDownload:makeAppDownload(React,M),PendingApprovals:makePendingApprovals(React,M)}});
 }
 const LABEL={HOME:'Zu Hause',NEARBY:'In der Nähe',RETURNING:'Auf dem Heimweg',AWAY:'Abwesend',UNKNOWN:'Unbekannt',NONE:'Keine Daten'};
 const COLOR={HOME:'#31965b',NEARBY:'#e2b349',RETURNING:'#4b88c9',AWAY:'#d36d6d',UNKNOWN:'#87929c',NONE:'#c2cbd4'};
@@ -51,6 +51,54 @@ function request(socket,namespace,command,message,ms){
 }
 const statusText=(s,dark)=>({HOME:dark?'#83d7a2':'#247643',NEARBY:dark?'#ffd477':'#936008',RETURNING:dark?'#9bc7ff':'#245e95',AWAY:dark?'#ffa2a2':'#a84040',UNKNOWN:dark?'#c6cfd8':'#657382'}[s]||'inherit');
 function mask(id){if(!id)return '—';const v=String(id);return '•'.repeat(Math.max(4,v.length-3))+v.slice(-3);}
+export function pendingCount(rows){return rows.filter(r=>r.phase==='pending').length;}
+export function shouldOpenQr(dialog,row,stale,busy,attempted,now=Date.now()){
+ return !stale&&!busy&&dialog?.kind==='createBot'&&row?.person===dialog.person&&row.phase==='invited'&&row.expires>now&&typeof row.revision==='string'&&attempted!==row.revision;
+}
+const glowCss=`
+@keyframes iodahoApprovalGlow {0%,100%{box-shadow:0 0 2px 1px #528ec84d}50%{box-shadow:0 0 11px 2px #528ec89c}}
+[data-iodaho-pending-count], .iodaho-pending-card {animation:iodahoApprovalGlow 2.8s ease-in-out infinite;outline:1px solid #528ec8;outline-offset:-1px;border-radius:8px}
+[data-iodaho-pending-count]::after{content:attr(data-iodaho-pending-count);background:#286fa6;color:white;border-radius:12px;padding:2px 7px;margin-left:7px;font-size:12px}
+@media(prefers-reduced-motion:reduce){[data-iodaho-pending-count],.iodaho-pending-card{animation:none}}
+`;
+function useTabGlow(R,count,namespace){
+ R.useEffect(()=>{
+  if(!count||!/^iodaho\.\d+$/.test(namespace)||typeof document==='undefined')return;
+  const style=document.createElement('style');style.textContent=glowCss;document.head.appendChild(style);
+  let tab=null;
+  function refresh(){
+   const lists=[...document.querySelectorAll('[role="tablist"]')].map(list=>[...list.querySelectorAll('[role="tab"]')]);
+   const names=el=>el.textContent.trim();
+   const matches=lists.filter(tabs=>tabs.some(el=>names(el)==='Einstellungen')&&tabs.some(el=>names(el)==='Android-App')&&tabs.some(el=>names(el)==='Bewohner'));
+   const target=matches.length===1?matches[0].find(el=>names(el)==='Bewohner'):null;
+   if(tab&&tab!==target)tab.removeAttribute('data-iodaho-pending-count');
+   tab=target;if(tab)tab.setAttribute('data-iodaho-pending-count',String(count));
+  }
+  refresh();const timer=setInterval(refresh,1000);
+  return ()=>{clearInterval(timer);if(tab)tab.removeAttribute('data-iodaho-pending-count');style.remove();};
+ },[count,namespace]);
+}
+function usePendingApprovals(R,props){
+ const [count,setCount]=R.useState(0),socket=props.socket||props.oContext?.socket;
+ const namespace='iodaho.'+String(props.instance??props.oContext?.instance);
+ R.useEffect(()=>{
+  let active=true,inFlight=false;setCount(0);
+  if(!socket||!/^iodaho\.\d+$/.test(namespace))return;
+  async function refresh(){if(!active||inFlight)return;inFlight=true;try{
+   const r=await request(socket,namespace,'pendingApprovals',{},10000);
+   if(active)setCount(Number.isInteger(r?.count)&&r.count>0?r.count:0);
+  }catch{if(active)setCount(0);}finally{inFlight=false;}}
+  void refresh();const timer=setInterval(refresh,5000);
+  return ()=>{active=false;clearInterval(timer);};
+ },[socket,namespace]);
+ useTabGlow(R,count,namespace);return count;
+}
+export function makePendingApprovals(R,M){
+ return function PendingApprovals(props){
+  const count=usePendingApprovals(R,props);
+  return count>0?R.createElement(M.Alert,{severity:'info',role:'status',style:{marginBottom:8}},count+' ausstehende Bewohnerfreigabe(n) – bitte im Reiter Bewohner prüfen.'):null;
+ };
+}
 export function makeResidents(R,M){
  const h=R.createElement,{useState,useEffect,useRef,useCallback}=R;
  const {Button,IconButton,Dialog,DialogTitle,DialogContent,DialogActions,TextField,Menu,MenuItem,Alert,Tooltip}=M;
@@ -62,7 +110,7 @@ export function makeResidents(R,M){
   const from=now-hours*HOUR,history=segments(row.history,hours,now);
   const labelStyle={color:muted,fontSize:12},valueStyle={fontSize:12,textAlign:'right',minWidth:0,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'};
   const fact=(label,value)=>[h('span',{key:label,style:labelStyle},label),h('span',{key:label+'-v',style:valueStyle,title:value},value)];
-  return h('article',{style:{boxSizing:'border-box',border:'1px solid '+border,borderRadius:10,padding:13,width:320,maxWidth:'100%',height:280,background:palette.background?.paper||'transparent',display:'flex',flexDirection:'column',gap:9,boxShadow:dark?'none':'0 1px 3px #172a3b09'}},
+  return h('article',{className:!stale&&row.phase==='pending'?'iodaho-pending-card':undefined,style:{boxSizing:'border-box',border:'1px solid '+border,borderRadius:10,padding:13,width:320,maxWidth:'100%',height:280,background:palette.background?.paper||'transparent',display:'flex',flexDirection:'column',gap:9,boxShadow:dark?'none':'0 1px 3px #172a3b09'}},
    h('div',{style:{display:'flex',alignItems:'center',gap:10,minHeight:48}},
     validPhoto(row.profileImage)?h('img',{src:row.profileImage,alt:'Profilbild',style:{height:48,width:48,borderRadius:'50%',objectFit:'cover',flexShrink:0}}):h('div',{style:{height:48,width:48,borderRadius:'50%',display:'grid',placeItems:'center',background:palette.primary?.main||'#17476d',color:palette.primary?.contrastText||'#fff',fontSize:20,fontWeight:600,flexShrink:0}},row.person.slice(0,1).toUpperCase()),
     h('div',{style:{minWidth:0,flex:1}},
@@ -120,6 +168,7 @@ export function makeResidents(R,M){
     for(const [fn,id,cb] of subscriptions)try{Promise.resolve(socket[fn](id,cb)).catch(()=>{});}catch{}};
   },[socket,namespace]);
   const open=(d)=>{setMenu(null);setDialogError('');setCopyFeedback('');setDialog(d);};
+  const autoQrAttempt=useRef('');
   const creatingPerson=dialog?.kind==='createBot'?dialog.person:null;
   useEffect(()=>{
    if(!creatingPerson)return;
@@ -153,6 +202,13 @@ export function makeResidents(R,M){
    }catch(e){if(alive.current&&generation.current===gen)open({kind:'message',title:'Aktion nicht bestätigt',message:e.message||'Unbekannter Fehler.',error:true});}
    finally{tokenInput.current='';if(alive.current&&generation.current===gen){actionBusy.current=false;setBusy(false);void update.current();}}
   };
+  useEffect(()=>{
+   if(!creatingPerson){autoQrAttempt.current='';return;}
+   if(shouldOpenQr(dialog,currentCreation,stale,busy,autoQrAttempt.current)){
+    autoQrAttempt.current=currentCreation.revision;void run('qr',currentCreation);
+   }
+  },[creatingPerson,currentCreation?.revision,creationReady,stale,busy,namespace]);
+  const count=stale?0:pendingCount(rows);useTabGlow(R,count,namespace);
   const choose=(action,row)=>{
    if(action==='attach'){tokenInput.current='';open({kind:'attach',row,title:'Separaten Sendebot zuordnen'});return;}
    if(action==='details'){open({kind:'details',row,title:'Bewohner – '+row.person});return;}
@@ -165,6 +221,7 @@ export function makeResidents(R,M){
    h('div',{style:{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',marginBottom:16}},
     h(Button,{variant:'contained',size:'small',disabled,onClick:()=>{setPerson('');open({kind:'new',title:'Bewohner hinzufügen'});}},'＋  Bewohner hinzufügen'),
     h(Button,{variant:'outlined',size:'small',disabled:busy,onClick:()=>void update.current()},'↻  Aktualisieren')),
+   count>0&&h(Alert,{severity:'info',role:'status',style:{marginBottom:12}},count+' ausstehende Bewohnerfreigabe(n) – bitte Sendebot-ID prüfen und im Bewohner-Menü freigeben.'),
    error&&h(Alert,{severity:'warning',style:{marginBottom:12}},error+' Bitte Admin-Oberfläche neu laden und die Instanz prüfen.'),
    !loaded&&!error&&h('div',{style:{padding:12}},'Bewohner werden geladen …'),
    loaded&&!rows.length&&!error&&h('div',{style:{padding:'12px 0'}},'Noch keine Bewohner vorhanden.'),
@@ -225,6 +282,7 @@ export function makeAppDownload(R,M){
   const socket=props.socket||props.oContext?.socket,instance=props.instance??props.oContext?.instance;
   const namespace='iodaho.'+String(instance),palette=(props.theme||props.oContext?.theme)?.palette||{};
   const [release,setRelease]=useState(null),[feedback,setFeedback]=useState('');
+  const approvalCount=usePendingApprovals(R,props);
   useEffect(()=>{
    let active=true;setRelease(null);
    if(!socket||!/^iodaho\.\d+$/.test(namespace)){setRelease({state:'offline'});return;}
@@ -242,6 +300,7 @@ export function makeAppDownload(R,M){
   const linkProps={target:'_blank',rel:'noopener noreferrer',component:'a'};
   const line=(label,value)=>h('div',{style:{display:'flex',justifyContent:'space-between',gap:12,flexWrap:'wrap',padding:'8px 0',borderBottom:'1px solid '+border}},h('span',{style:{color:muted}},label),h('strong',{style:{fontWeight:500}},value));
   return h('section',{style:{padding:'10px 0',boxSizing:'border-box',maxWidth:900}},
+   approvalCount>0&&h(Alert,{severity:'info',role:'status',style:{marginBottom:12}},approvalCount+' ausstehende Bewohnerfreigabe(n) – bitte im Reiter Bewohner prüfen.'),
    h('div',{style:{display:'flex',gap:12,alignItems:'center',marginBottom:16}},
     h('img',{src:new URL('../iodaho.svg',import.meta.url).href,alt:'',width:48,height:48}),
     h('div',null,h('h2',{style:{fontSize:21,margin:0,fontWeight:600}},'ioDaho für Android'),h('div',{style:{color:muted,marginTop:4}},'Installation und Aktualisierung'))),

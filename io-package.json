@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "iodaho",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "titleLang": {
       "de": "ioDaho",
       "en": "ioDaho"
@@ -38,6 +38,10 @@
       }
     ],
     "news": {
+      "0.1.1": {
+        "de": "Automatischer Einrichtungs-QR, Hinweise auf offene Bewohnerfreigaben und robusterer Telegram-Empfang. Kompatibel mit Android V0.1.x.",
+        "en": "Automatic enrollment QR, pending approval indicators and improved Telegram reception. Compatible with Android V0.1.x."
+      },
       "0.1.0": {
         "de": "Neue Versionsreihe; kompatibel mit der neuen ioDaho-App. Bestehende Bewohner und Einstellungen bleiben erhalten.",
         "en": "New version series; compatible with the new ioDaho app. Existing residents and settings are retained."

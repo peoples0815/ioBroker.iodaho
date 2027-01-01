@@ -8,3 +8,17 @@ test('native UI has responsive sizes, correct multiline property and compact res
  assert.ok(!config.items.standardResidents);assert.ok(!('migrateGeoCheck' in settings));
  assert.equal(require('../io-package.json').common.adminUI.config,'json');
 });
+test('pending approvals and automatic QR only for newly invited resident',async()=>{
+ global.HTMLElement=class{};global.customElements={get(){return null;},define(){}};
+ const {pendingCount,shouldOpenQr}=await import('../admin/custom/residents-v100.js');
+ const row={person:'Test',phase:'invited',expires:2000,revision:'abc'};
+ const dialog={kind:'createBot',person:'Test'};
+ assert.equal(pendingCount([{phase:'pending'},{phase:'approved'},{phase:'pending'}]),2);
+ assert.equal(shouldOpenQr(dialog,row,false,false,'',1000),true);
+ assert.equal(shouldOpenQr(dialog,row,false,false,'abc',1000),false);
+ assert.equal(shouldOpenQr(dialog,row,true,false,'',1000),false);
+ assert.equal(shouldOpenQr(dialog,row,false,true,'',1000),false);
+ assert.equal(shouldOpenQr(dialog,row,false,false,'',2000),false);
+ assert.equal(shouldOpenQr(dialog,{...row,phase:'pending'},false,false,'',1000),false);
+ assert.equal(shouldOpenQr({kind:'createBot',person:'Other'},row,false,false,'',1000),false);
+});

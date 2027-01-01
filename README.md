@@ -3,10 +3,10 @@
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
 ![Android](https://img.shields.io/badge/Android-0.1.0-3579b5)
-![Adapter](https://img.shields.io/badge/Adapter-0.1.0-3579b5)
+![Adapter](https://img.shields.io/badge/Adapter-0.1.1-3579b5)
 [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)](LICENSE)
 
-**Adapter V0.1.0** · Versionsstand: 29.12.2026
+**Adapter V0.1.1** · Versionsstand: 01.01.2027
 
 Entwickler: **peoples0815**  
 Entwicklungsunterstützung: OpenAI ChatGPT
@@ -14,7 +14,7 @@ Entwicklungsunterstützung: OpenAI ChatGPT
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
-ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V0.1.0 empfohlen mit der [Android-App V0.1.0](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
+ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V0.1.1 unterstützt die [Android-App V0.1.0 und V0.1.1](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
 
 > [!IMPORTANT]
 > **Kompatibilität:** ioDaho-Adapter V0.1.x und Android V0.1.x verwenden persönliche Sendebots. UNKNOWN und available=false bedeuten nicht sicher abwesend.
@@ -58,9 +58,9 @@ Alle Abstände beziehen sich auf die Heimatposition, sind in ganzen Metern einzu
 
 1. Tab **Bewohner → Bewohner hinzufügen**. Namen eingeben, z. B. MaxMustermann, und **Sendebot vorbereiten** anklicken.
 2. Bei hinterlegter Administrator-ID verschickt ioDaho automatisch eine Nachricht direkt in den privaten Telegram-Chat des Empfangsbots. Dort die Schaltfläche **Sendebot erstellen – Name** wählen und die Erstellung bestätigen. Den vorgeschlagenen Bot-Benutzernamen unverändert lassen. Der Browser muss nicht geöffnet werden.
-3. Der Adapter erkennt den neuen Bot, übernimmt seinen Token und aktiviert die Bot-zu-Bot-Kommunikation. Im offenen ioBroker-Dialog wird der Status alle fünf Sekunden geprüft: Anfrage zugestellt → Bot erkannt / Übernahme läuft → ioDaho-QR bereit. Nach erfolgreicher Übernahme erhält der Administrator zusätzlich eine Telegram-Nachricht. **ioDaho-QR anzeigen** anklicken. Wenn die Übernahme fehlschlägt, **Übernahme erneut versuchen** wählen, keinen zweiten Bot erstellen. Bei fehlender Zustellung zuerst Start und Administrator-ID prüfen, dann nach mindestens 30 Sekunden erneut senden oder **Alternative: QR-Code / Link** verwenden.
+3. Der Adapter erkennt den neuen Bot, übernimmt seinen Token und aktiviert die Bot-zu-Bot-Kommunikation. Im offenen ioBroker-Dialog wird der Status alle fünf Sekunden geprüft: Anfrage zugestellt → Bot erkannt / Übernahme läuft → ioDaho-QR bereit. Nach erfolgreicher Übernahme erhält der Administrator zusätzlich eine Telegram-Nachricht. Der persönliche Einrichtungs-QR öffnet sich automatisch im geöffneten Bot-Erstellungsdialog. Alternativ **ioDaho-QR anzeigen** wählen. Wenn die Übernahme fehlschlägt, **Übernahme erneut versuchen** wählen, keinen zweiten Bot erstellen. Bei fehlender Zustellung zuerst Start und Administrator-ID prüfen, dann nach mindestens 30 Sekunden erneut senden oder **Alternative: QR-Code / Link** verwenden.
 4. Falls Telegram die automatische Erstellung nicht ermöglicht, bei BotFather einen separaten Sendebot manuell anlegen und über **Sendebot-Token zuordnen** im Bewohner-Menü hinterlegen. Keine gemeinsame Wiederverwendung des Empfangsbot-Tokens.
-5. Bewohner scannt den persönlichen QR-Code in ioDaho V0.1.0. QR-Codes enthalten vertrauliche Zugangs- und Verschlüsselungsdaten, sind 15 Minuten gültig und nicht zur öffentlichen Weitergabe gedacht.
+5. Bewohner scannt den persönlichen QR-Code in ioDaho V0.1.x. QR-Codes enthalten vertrauliche Zugangs- und Verschlüsselungsdaten, sind 15 Minuten gültig und nicht zur öffentlichen Weitergabe gedacht.
 6. Bewohner startet den Verbindungstest. Im Adapter erscheint **Freigabe ausstehend**. Bot-ID kontrollieren, **Freigeben** anklicken und bestätigen.
 7. Die verschlüsselte Rückantwort erlaubt das Abschließen der App-Einrichtung. App-Überwachung starten. Keine persönliche Telegram-Anmeldung auf dem Smartphone erforderlich.
 
@@ -187,6 +187,7 @@ Aktualisierungen oder eine dauerhafte Weiterentwicklung.
 
 | Adapter | Versionsstand | Android-App | Änderungen |
 |---|---|---|---|
+| **0.1.1** | 01.01.2027 | 0.1.x | Automatischer Einrichtungs-QR, Hinweise auf ausstehende Freigaben, stabilerer Telegram-Empfang. |
 | **0.1.0** | **26.12.2026** | **0.1.x** | **First Release** – Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen und Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte und Download-QR. |
 | **0.x** | bis 26.12.2026 | – | Interne Entwicklungs- und Testphase unter einem früheren Projektnamen, ausschließlich für den privaten Gebrauch. |
 

@@ -79,22 +79,30 @@ class ioDaho extends utils.Adapter{
  }
  wait(ms){return new Promise(resolve=>{const t=setTimeout(()=>{this.cancelWait=null;resolve();},ms);this.cancelWait=()=>{clearTimeout(t);this.cancelWait=null;resolve();};});}
  async poll(){
+  let consecutiveFailures=0;
   while(!this.geoClosing){
    try{
     if(!this.bot){const me=await this.api('getMe');if(!me?.is_bot||!me.username)throw Error('Token gehört nicht zu einem gültigen Telegram-Bot.');this.bot=me.username;this.centralId=String(me.id);this.log.info('Telegram-Bot erkannt: @'+this.bot+' – warte auf Empfangsbestätigung.');}
     this.log.debug?.('Telegram: Nachrichtenabruf gestartet.');
-    const list=await this.api('getUpdates',{offset:this.offset,timeout:25,allowed_updates:['message','managed_bot']},35000);
+    const list=await this.api('getUpdates',{offset:this.offset,timeout:20,allowed_updates:['message','managed_bot']},45000);
     if(this.geoClosing)return;if(!Array.isArray(list))throw Error('Telegram-Empfang liefert ungültige Daten.');
     this.log.debug?.('Telegram: Nachrichtenabruf erfolgreich ('+list.length+' Updates).');
     if(!this.telegramConnected){await this.setStateAsync('info.connection',true,true);this.log.info('Telegram-Empfang aktiv: @'+this.bot);}
-    this.telegramConnected=true;this.lastError='';this.lastWarning='';
+    this.telegramConnected=true;this.lastError='';consecutiveFailures=0;
     for(const u of list){if(this.geoClosing)return;await this.serial(async()=>{if(u.update_id<this.offset)return;if(u.managed_bot){try{await M.update(this,u.managed_bot);}catch{this.log.warn('Verwalteter Sendebot konnte nicht übernommen werden. Bitte erneut einladen oder Token manuell zuordnen.');}}else await this.process(u.message);this.offset=u.update_id+1;await this.save();});}
    }catch(e){
-    if(this.geoClosing)return;this.telegramConnected=false;await this.setStateAsync('info.connection',false,true).catch(()=>{});
+    if(this.geoClosing)return;
+    consecutiveFailures++;
+    const temporary=!e.code||e.code>=500||e.code===429;
+    // One transient long-poll failure is not proof of a lost connection.
+    // Authentication/conflict errors remain immediate; a second failure marks offline.
+    if(!temporary||consecutiveFailures>=2||!this.telegramConnected){
+     this.telegramConnected=false;await this.setStateAsync('info.connection',false,true).catch(()=>{});
+    }
     this.lastError=e.message||'Telegram-Empfang gestört.';
     if(this.lastError!==this.lastWarning||Date.now()-this.lastWarnAt>300000){this.log.warn(this.lastError);this.lastWarning=this.lastError;this.lastWarnAt=Date.now();}
     if(e.code===401||e.code===404)this.bot='';
-    await this.wait(Math.max(10000,Math.min(3600000,(e.retryAfter||0)*1000)));
+    await this.wait(Math.max(temporary&&consecutiveFailures===1?3000:10000,Math.min(3600000,(e.retryAfter||0)*1000)));
    }
   }
  }
@@ -171,6 +179,9 @@ class ioDaho extends utils.Adapter{
   if(o.user&&o.user!=='system.user.admin'){this.sendTo(o.from,o.command,{error:'Bewohnerverwaltung nur mit dem ioBroker-Administratorkonto.'},o.callback);return;}
   if(o.command==='appRelease'){
    this.appRelease().then(result=>this.sendTo(o.from,o.command,result,o.callback)).catch(()=>{});return;
+  }
+  if(o.command==='pendingApprovals'&&this.geoReady&&!this.geoClosing){
+   this.sendTo(o.from,o.command,{count:[...this.records.values()].filter(r=>r.phase==='pending').length},o.callback);return;
   }
   // Read-only card snapshots are not queued behind slow Telegram API calls.
   // Expiration is still handled by the existing serialized 15-second timer.
