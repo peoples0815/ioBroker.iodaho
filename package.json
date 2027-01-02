@@ -1,6 +1,6 @@
 {
   "name": "iobroker.iodaho",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Anwesenheitserkennung für dein smartes „Dahoam“",
   "main": "main.js",
   "author": "peoples0815",

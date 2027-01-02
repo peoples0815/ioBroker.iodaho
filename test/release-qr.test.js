@@ -3,7 +3,10 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const Q=require('../lib/qr'),{parseRelease,createReleaseLookup,API}=require('../lib/app-release');
 test('download image is deterministic, contains a logo, and matches permanent link',async()=>{
  const png=await Q.branded(Q.DOWNLOAD,420);
- assert.deepEqual(png,fs.readFileSync('admin/iodaho-download.png'));
+ const stored=PNG.sync.read(fs.readFileSync('admin/iodaho-download.png'));
+ const rendered=PNG.sync.read(png);
+ assert.equal(stored.width,rendered.width);assert.equal(stored.height,rendered.height);
+ assert.deepEqual(stored.data,rendered.data);
  const img=PNG.sync.read(png),matrix=QR.create(Q.DOWNLOAD,{errorCorrectionLevel:'H'}).modules;
  const area=Q.logoArea(matrix);assert.ok(area);assert.ok(area.size<=matrix.size*.18);
  assert.ok(img.width===img.height&&img.width>=420);

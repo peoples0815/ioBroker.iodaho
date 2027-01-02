@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "iodaho",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "titleLang": {
       "de": "ioDaho",
       "en": "ioDaho"
@@ -38,6 +38,10 @@
       }
     ],
     "news": {
+      "0.1.2": {
+        "de": "Einheitliches QR-Kartendesign für Download, Bewohnereinrichtung und Bot-Erstellung; Gültigkeitsanzeige. Unverändertes Nachrichtenprotokoll.",
+        "en": "Unified QR card layout for download, resident setup and bot creation; expiry display. Messaging protocol unchanged."
+      },
       "0.1.1": {
         "de": "Automatischer Einrichtungs-QR, Hinweise auf offene Bewohnerfreigaben und robusterer Telegram-Empfang. Kompatibel mit Android V0.1.x.",
         "en": "Automatic enrollment QR, pending approval indicators and improved Telegram reception. Compatible with Android V0.1.x."

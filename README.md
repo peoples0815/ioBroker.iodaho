@@ -3,10 +3,10 @@
 **Anwesenheitserkennung für dein smartes „Dahoam“**
 
 ![Android](https://img.shields.io/badge/Android-0.1.0-3579b5)
-![Adapter](https://img.shields.io/badge/Adapter-0.1.1-3579b5)
+![Adapter](https://img.shields.io/badge/Adapter-0.1.2-3579b5)
 [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-e2a123)](LICENSE)
 
-**Adapter V0.1.1** · Versionsstand: 01.01.2027
+**Adapter V0.1.2** · Versionsstand: 02.01.2027
 
 Entwickler: **peoples0815**  
 Entwicklungsunterstützung: OpenAI ChatGPT
@@ -14,7 +14,7 @@ Entwicklungsunterstützung: OpenAI ChatGPT
 > [!WARNING]
 > **Nur für Komfortautomationen – niemals für Alarmanlagen, Zutrittssteuerung oder sicherheitskritische Zwecke.** UNKNOWN bedeutet unklar, nicht abwesend.
 
-ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V0.1.1 unterstützt die [Android-App V0.1.0 und V0.1.1](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
+ioDaho verarbeitet die lokal auf dem Smartphone ermittelte Anwesenheit über Telegram. Der Adapter verwaltet die Bewohner, Einladungen und Verschlüsselung, stellt die Datenpunkte für Automationen bereit und zeigt kompakte Bewohnerkarten mit 24-/48-h-Historie. V0.1.2 unterstützt die [Android-App V0.1.x](https://github.com/peoples0815/ioDaho). Bewohner benötigen kein persönliches Telegram-Konto.
 
 > [!IMPORTANT]
 > **Kompatibilität:** ioDaho-Adapter V0.1.x und Android V0.1.x verwenden persönliche Sendebots. UNKNOWN und available=false bedeuten nicht sicher abwesend.
@@ -187,6 +187,7 @@ Aktualisierungen oder eine dauerhafte Weiterentwicklung.
 
 | Adapter | Versionsstand | Android-App | Änderungen |
 |---|---|---|---|
+| **0.1.2** | 02.01.2027 | 0.1.x | Einheitliches QR-Kartendesign mit Bewohnername, Scan-Hinweis und Gültigkeitsanzeige. |
 | **0.1.1** | 01.01.2027 | 0.1.x | Automatischer Einrichtungs-QR, Hinweise auf ausstehende Freigaben, stabilerer Telegram-Empfang. |
 | **0.1.0** | **26.12.2026** | **0.1.x** | **First Release** – Bewohnerverwaltung, persönliche Sendebots, QR-Einrichtung und Freigabe, verschlüsselte Meldungen und Profilbilder, 48-Stunden-Historie, VIS-Bewohnerkarte und Download-QR. |
 | **0.x** | bis 26.12.2026 | – | Interne Entwicklungs- und Testphase unter einem früheren Projektnamen, ausschließlich für den privaten Gebrauch. |

@@ -22,3 +22,13 @@ test('pending approvals and automatic QR only for newly invited resident',async(
  assert.equal(shouldOpenQr(dialog,{...row,phase:'pending'},false,false,'',1000),false);
  assert.equal(shouldOpenQr({kind:'createBot',person:'Other'},row,false,false,'',1000),false);
 });
+test('QR card expiry display and shared layout use known purpose only',async()=>{
+ global.HTMLElement=class{};global.customElements={get(){return null;},define(){}};
+ const mod=await import('../admin/custom/residents-v100.js');
+ assert.equal(mod.remainingQrTime(undefined,1000),null);
+ assert.equal(mod.remainingQrTime(61601,1000),'1 min 01 s');
+ assert.equal(mod.remainingQrTime(1000,1000),'Abgelaufen');
+ const R={createElement:(type,props,...children)=>({type,props,children}),useState:n=>[n,()=>{}],useEffect(){}};
+ const card=mod.makeQrCard(R)({src:'data:image/png;base64,AAAA',alt:'Test',title:'Testbewohner',hint:'Mit ioDaho scannen',expires:Date.now()+60000});
+ const out=JSON.stringify(card);assert.match(out,/Testbewohner/);assert.match(out,/Mit ioDaho scannen/);assert.match(out,/Gültig noch/);assert.match(out,/#62cba3/);
+});

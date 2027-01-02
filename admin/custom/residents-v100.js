@@ -51,6 +51,34 @@ function request(socket,namespace,command,message,ms){
 }
 const statusText=(s,dark)=>({HOME:dark?'#83d7a2':'#247643',NEARBY:dark?'#ffd477':'#936008',RETURNING:dark?'#9bc7ff':'#245e95',AWAY:dark?'#ffa2a2':'#a84040',UNKNOWN:dark?'#c6cfd8':'#657382'}[s]||'inherit');
 function mask(id){if(!id)return '—';const v=String(id);return '•'.repeat(Math.max(4,v.length-3))+v.slice(-3);}
+// One shared card for all QR purposes. Outer styling never changes the encoded payload.
+export function remainingQrTime(expires,now=Date.now()){
+ if(!Number.isFinite(expires)||expires<=0)return null;
+ const seconds=Math.max(0,Math.ceil((expires-now)/1000));
+ return seconds===0?'Abgelaufen':Math.floor(seconds/60)+' min '+String(seconds%60).padStart(2,'0')+' s';
+}
+export function makeQrCard(R){
+ const h=R.createElement,{useState,useEffect}=R;
+ return function QrCard({src,alt,title,hint,expires,maxWidth=320}){
+  const [now,setNow]=useState(Date.now());
+  useEffect(()=>{
+   setNow(Date.now());
+   if(!Number.isFinite(expires)||expires<=0)return;
+   const timer=setInterval(()=>setNow(Date.now()),1000);
+   return ()=>clearInterval(timer);
+  },[expires]);
+  const remaining=remainingQrTime(expires,now);
+  return h('figure',{style:{boxSizing:'border-box',width:'100%',maxWidth,margin:'12px auto',padding:10,border:'1px solid #d5dfe6',borderRadius:22,background:'#fff',color:'#192737',textAlign:'center',boxShadow:'0 2px 6px #172a3b12'}},
+   h('div',{style:{display:'flex',alignItems:'center',justifyContent:'center',gap:9,background:'#152b3d',borderRadius:14,padding:'12px 10px',color:'#fff'}},
+    h('img',{src:new URL('../iodaho.svg',import.meta.url).href,alt:'',width:32,height:32}),
+    h('strong',{style:{fontSize:25,letterSpacing:'.01em'}},h('span',{style:{color:'#62cba3'}},'io'),'Daho')),
+   h('img',{src,alt,style:{boxSizing:'border-box',display:'block',width:'100%',height:'auto',margin:'10px auto 4px',imageRendering:'pixelated',background:'#fff'}}),
+   h('figcaption',{style:{padding:'4px 8px 12px'}},
+    h('div',{style:{fontWeight:600,fontSize:17,overflowWrap:'anywhere'}},title),
+    h('div',{style:{fontSize:13,color:'#58697c',marginTop:8}},hint),
+    remaining!==null&&h('div',{style:{fontSize:12,marginTop:9,color:remaining==='Abgelaufen'?'#a43e3e':'#58697c'},title:'Gültig bis '+date(expires)},remaining==='Abgelaufen'?'QR-Code abgelaufen':'Gültig noch '+remaining)));
+ };
+}
 export function pendingCount(rows){return rows.filter(r=>r.phase==='pending').length;}
 export function shouldOpenQr(dialog,row,stale,busy,attempted,now=Date.now()){
  return !stale&&!busy&&dialog?.kind==='createBot'&&row?.person===dialog.person&&row.phase==='invited'&&row.expires>now&&typeof row.revision==='string'&&attempted!==row.revision;
@@ -100,7 +128,7 @@ export function makePendingApprovals(R,M){
  };
 }
 export function makeResidents(R,M){
- const h=R.createElement,{useState,useEffect,useRef,useCallback}=R;
+ const h=R.createElement,{useState,useEffect,useRef,useCallback}=R,QrCard=makeQrCard(R);
  const {Button,IconButton,Dialog,DialogTitle,DialogContent,DialogActions,TextField,Menu,MenuItem,Alert,Tooltip}=M;
  const dot=(color,size=7)=>h('span',{style:{display:'inline-block',width:size,height:size,borderRadius:'50%',background:color,flexShrink:0}});
  function Card({row,now,hours,setHours,palette,dark,onMenu,busy,stale}){
@@ -197,7 +225,7 @@ export function makeResidents(R,M){
      open({kind:'createBot',title:'Sendebot erstellen – '+reply.person,person:reply.person,link:reply.createLink,appLink:telegramAppLink(reply.createLink),creationQr:reply.creationQr,name:reply.requestedBot,expires:reply.creatorExpires,chatState:reply.chatState,chatAvailable:reply.chatAvailable,chatError:reply.chatError,chatRetryAt:reply.chatRetryAt,creationStage:reply.creationStage,creationError:reply.creationError});
     }else if(reply.qr){
      if(!validQr(reply.qr))throw Error('Ungültiger QR-Code. Bitte erneut anzeigen.');
-     open({kind:'qr',title:'Einladung für '+(reply.person||row?.person||newPerson),qr:reply.qr,expires:reply.expires});
+     open({kind:'qr',title:'Einladung für '+(reply.person||row?.person||newPerson),qr:reply.qr,person:reply.person||row?.person||newPerson,expires:reply.expires});
     }else open({kind:'message',title:'ioDaho',message:reply.result||'Aktion ausgeführt.'});
    }catch(e){if(alive.current&&generation.current===gen)open({kind:'message',title:'Aktion nicht bestätigt',message:e.message||'Unbekannter Fehler.',error:true});}
    finally{tokenInput.current='';if(alive.current&&generation.current===gen){actionBusy.current=false;setBusy(false);void update.current();}}
@@ -245,7 +273,7 @@ export function makeResidents(R,M){
       creationPending&&!recognized&&h('details',{open:!sent,style:{marginTop:12}},
        h('summary',{style:{cursor:'pointer',fontWeight:600}},'Alternative: QR-Code / Link'),
        h('p',null,'Mit der normalen Smartphone-Kamera des Administrators scannen (nicht mit ioDaho). Link in Telegram öffnen und die Erstellung bestätigen.'),
-       h('img',{src:dialog.creationQr,alt:'QR-Code für den Telegram-Sendebot-Erstellungslink',style:{width:'100%',maxWidth:270,display:'block',margin:'0 auto',imageRendering:'pixelated',background:'#fff',borderRadius:6}}),
+       h(QrCard,{src:dialog.creationQr,alt:'QR-Code für den Telegram-Sendebot-Erstellungslink',title:'Sendebot für '+dialog.person,hint:'Mit der Smartphone-Kamera scannen',expires:dialog.expires,maxWidth:320}),
        h('p',{style:{fontSize:12,overflowWrap:'anywhere'}},'Vorgeschlagener Name: @'+dialog.name+' · nicht ändern. Gültig bis '+date(dialog.expires)),
        h('div',{style:{display:'flex',gap:8,flexWrap:'wrap'}},h(Button,{component:'a',href:dialog.appLink,variant:'contained'},'Telegram öffnen'),h(Button,{component:'a',href:dialog.link,target:'_blank',rel:'noopener noreferrer',variant:'outlined'},'Browser öffnen'),h(Button,{variant:'outlined',onClick:async()=>setCopyFeedback(await copyCreationLink(dialog.link)?'Link kopiert. In Telegram unter „Gespeicherte Nachrichten“ einfügen.':'Kopieren nicht möglich. Link unten markieren und manuell kopieren.')} ,'Link kopieren')),
        h('input',{readOnly:true,value:dialog.link,onFocus:e=>e.target.select(),'aria-label':'Telegram-Erstellungslink',style:{boxSizing:'border-box',marginTop:10,width:'100%',padding:8,font:'inherit',fontSize:12,border:'1px solid '+(palette.divider||'#ddd'),borderRadius:4,background:palette.background?.paper||'transparent',color:'inherit'}}),
@@ -259,7 +287,7 @@ export function makeResidents(R,M){
       h(Alert,{severity:'warning',style:{marginTop:8}},'Aktueller Status: '+(PHASE[currentCreation?.phase]||'Unbekannt')+'. Bitte Bewohnerliste prüfen.'),
       h(Button,{size:'small',disabled:busy,onClick:()=>void update.current()},'Status prüfen')),
      dialog?.kind==='attach'&&h(R.Fragment,null,h('p',null,'Nur einen neuen, separaten Bot-Token aus BotFather verwenden. Niemals den Empfangsbot-Token.'),h(TextField,{label:'Sendebot-Token',type:'password',fullWidth:true,autoComplete:'off',onChange:e=>{tokenInput.current=e.target.value;}})),
-     dialog?.kind==='qr'&&h(R.Fragment,null,h('p',null,'Persönlichen QR-Code mit ioDaho scannen. Nicht öffentlich teilen.'),h('img',{src:dialog.qr,alt:'Persönlicher Einrichtungs-QR-Code',style:{width:'100%',maxWidth:480,display:'block',margin:'0 auto',imageRendering:'pixelated'}}),h('p',null,'Gültig bis '+date(dialog.expires)),h('p',null,'In der App Verbindungstest ausführen, anschließend die Telegram-ID prüfen und hier freigeben.')),
+     dialog?.kind==='qr'&&h(R.Fragment,null,h('p',null,'Persönlichen QR-Code mit ioDaho scannen. Nicht öffentlich teilen.'),h(QrCard,{src:dialog.qr,alt:'Persönlicher Einrichtungs-QR-Code',title:dialog.person||'Bewohner einrichten',hint:'Mit ioDaho scannen',expires:dialog.expires,maxWidth:520}),h('p',null,'In der App Verbindungstest ausführen, anschließend die Telegram-ID prüfen und hier freigeben.')),
      dialog?.kind==='message'&&h(Alert,{severity:dialog.error?'error':'success'},dialog.message),
      dialog?.kind==='details'&&h(R.Fragment,null,h('p',null,'Telegram-ID: '+(dialog.row.telegramId||'—')),h('p',null,'Registrierung: '+(PHASE[dialog.row.phase]||'Unbekannt')),h('strong',null,'Letzte Statuswechsel (48 Stunden)'),
       ...((dialog.row.history?.changes||[]).slice(-20).reverse().map((e,i)=>h('div',{key:i,style:{padding:'4px 0',borderBottom:'1px solid '+(palette.divider||'#ddd')}},date(e.ts)+' · '+(LABEL[e.status]||'Unbekannt')))),!dialog.row.history?.changes?.length&&h('p',null,'Noch keine Historie vorhanden.')),
@@ -277,7 +305,7 @@ export function makeResidents(R,M){
 const RELEASE_URL='https://github.com/peoples0815/ioDaho/releases/latest';
 const APK_URL=RELEASE_URL+'/download/ioDaho.apk';
 export function makeAppDownload(R,M){
- const h=R.createElement,{useState,useEffect}=R,{Button,Alert}=M;
+ const h=R.createElement,{useState,useEffect}=R,{Button,Alert}=M,QrCard=makeQrCard(R);
  return function AppDownload(props){
   const socket=props.socket||props.oContext?.socket,instance=props.instance??props.oContext?.instance;
   const namespace='iodaho.'+String(instance),palette=(props.theme||props.oContext?.theme)?.palette||{};
@@ -306,8 +334,7 @@ export function makeAppDownload(R,M){
     h('div',null,h('h2',{style:{fontSize:21,margin:0,fontWeight:600}},'ioDaho für Android'),h('div',{style:{color:muted,marginTop:4}},'Installation und Aktualisierung'))),
    h('div',{style:{display:'flex',flexWrap:'wrap',gap:24,alignItems:'flex-start',padding:16,border:'1px solid '+border,borderRadius:10,background:paper}},
     available&&h('div',{style:{flex:'0 1 270px',minWidth:0,textAlign:'center'}},
-     h('img',{src:new URL('../iodaho-download.png',import.meta.url).href,alt:'Permanenter QR-Code zum Download der ioDaho-APK',style:{width:'100%',maxWidth:270,height:'auto',display:'block',margin:'0 auto',imageRendering:'pixelated',background:'#fff',borderRadius:6}}),
-     h('div',{style:{fontSize:12,color:muted,marginTop:6}},'Mit der Smartphone-Kamera scannen')),
+     h(QrCard,{src:new URL('../iodaho-download.png',import.meta.url).href,alt:'Permanenter QR-Code zum Download der ioDaho-APK',title:'App herunterladen',hint:'Mit der Smartphone-Kamera scannen',maxWidth:300})),
     h('div',{style:{flex:'1 1 290px',minWidth:0,fontSize:14}},
      h('h3',{style:{fontSize:17,margin:'2px 0 8px'}},'Aktuelle Android-Version'),
      line('Veröffentlichte Version',displayVersion),
